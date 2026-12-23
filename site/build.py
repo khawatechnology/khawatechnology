@@ -59,7 +59,7 @@ UI = {
         "identity": "Khawa Technology, SARL fondée en 2016 · Souffelweyersheim, près de Strasbourg, et La Rochelle",
         "cases": ("Réalisations", "/realisations"),
         "menu": "Menu",
-        "skip": "Aller au contenu",
+        "skip": "Aller au contenu", "crumb": "Fil d'Ariane", "foot": "Pied de page",
         "other": ("English", "en"),
     },
     "en": {
@@ -80,7 +80,7 @@ UI = {
         "identity": "Khawa Technology, a SARL founded in 2016 · Souffelweyersheim near Strasbourg, and La Rochelle, France",
         "cases": ("Case studies", "/en/case-studies"),
         "menu": "Menu",
-        "skip": "Skip to content",
+        "skip": "Skip to content", "crumb": "Breadcrumb", "foot": "Footer",
         "other": ("Français", "fr"),
     },
 }
@@ -94,6 +94,8 @@ LOGOS = {"OR DU MONDE": "clients/logo_ordumonde.png", "Kelvin": "clients/logo_ke
          "Carrefour Grands Vins": "case_studies/Carrefour-logo.png"}
 TEAM = {"François Koessler": "profile-francois.jpg", "Antoine Henry": "profile-antoine.webp"}
 KINDS = {"notre travail": "work", "volume": "volume", "croissance du client": "client"}
+KIND_LABELS = {"notre travail": {"fr": "Notre travail", "en": "Our work"}, "volume": {"fr": "Volume", "en": "Volume"},
+               "croissance du client": {"fr": "Croissance du client", "en": "Client's growth"}}
 GRID = {"door-grid", "door-card", "case-grid", "case-card", "use-case-grid", "offer-card-grid", "offer-card",
         "project-card", "team-grid", "person-card"}
 
@@ -116,6 +118,10 @@ def typo_fr(text):
     return re.sub(r"(?<=\d) (?=(?:M€|€|ms\b|s\b))", NB, text)
 
 
+def keep_together(markup):
+    return re.sub(r"(?<![\w/-])([Ee]-commerce)(?![\w-])(?![^<]*>)", r'<span class="nb">\1</span>', markup)
+
+
 def inline(text, lang):
     kept = []
 
@@ -128,7 +134,7 @@ def inline(text, lang):
         text = typo_fr(text)
     text = LINK.sub(lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
-    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = keep_together(re.sub(r"`([^`]+)`", r"<code>\1</code>", text))
     return re.sub(r"\x00(\d+)\x00",
                   lambda m: '<mark class="ph">' + html.escape(kept[int(m.group(1))], quote=False) + "</mark>", text)
 
@@ -200,10 +206,6 @@ def load(path, lang):
             "src": str(path.relative_to(CONTENT)), "placeholders": PLACEHOLDER.findall(text)}
 
 
-def heading(text, lang):
-    return inline(text, lang).replace("e-commerce", '<span class="nb">e-commerce</span>')
-
-
 def components(blocks):
     names = []
     for block in blocks:
@@ -259,8 +261,9 @@ def stats_html(table, lang):
     for row in table["rows"]:
         figure, caption, detail, kind = (row + ["", "", "", ""])[:4]
         figure = re.sub(r"^([-+]) ", lambda m: ("−" if m.group(1) == "-" else "+") + NB, figure).replace(" ", NB)
+        label = f'<p class="stat__kind">{KIND_LABELS[kind][lang]}</p>' if kind in KINDS else ""
         tiles.append(
-            f'<div class="stat stat--{KINDS.get(kind, "work")}">'
+            f'<div class="stat stat--{KINDS.get(kind, "volume")}">{label}'
             f'<p class="stat__figure">{html.escape(figure, quote=False)}</p>'
             f'<p class="stat__caption">{inline(caption, lang)}</p>'
             f'<p class="stat__detail">{inline(detail, lang)}</p></div>')
@@ -268,13 +271,13 @@ def stats_html(table, lang):
 
 
 def quote_html(block):
-    lines = "".join(f"<p>{html.escape(l, quote=False)}</p>" for l in block["lines"])
+    lines = "".join(f"<p>{keep_together(html.escape(l, quote=False))}</p>" for l in block["lines"])
     caption = ""
     if block.get("by"):
         name = block["by"].split(",")[0].strip()
         photo = image(f"testimonials/testimonials-{PHOTOS[name]}.jpg") if name in PHOTOS else None
         img = f'<img src="{photo}" alt="" width="56" height="56" loading="lazy">' if photo else ""
-        caption = f'<figcaption>{img}<span>{html.escape(block["by"], quote=False)}</span></figcaption>'
+        caption = f'<figcaption>{img}<span>{keep_together(html.escape(block["by"], quote=False))}</span></figcaption>'
     return f'<figure class="testimonial"><blockquote>{lines}</blockquote>{caption}</figure>'
 
 
@@ -373,7 +376,7 @@ def form_html(lang):
 def section_html(section, lang):
     comps = components(section["blocks"])
     names = " + ".join(dict.fromkeys(comps)) or "prose-section"
-    title = f'<h2>{heading(section["title"], lang)}</h2>'
+    title = f'<h2>{inline(section["title"], lang)}</h2>'
     if "cta-banner" in comps:
         return (f'<section class="section section--cta"{component(names)}><div class="wrap">{title}'
                 f'{blocks_html(section["blocks"], lang, style="button")}</div></section>')
@@ -432,7 +435,7 @@ def hero_html(page):
     parts, shown, extra = [], 0, ""
     for block in blocks:
         if block["t"] == "h":
-            parts.append(f'<h1>{heading(block["text"], lang)}</h1>')
+            parts.append(f'<h1>{inline(block["text"], lang)}</h1>')
         elif block["t"] == "p" and not is_links(block):
             shown += 1
             parts.append(f'<p class="{"lead" if shown == 1 else "hero__more"}">{inline(block["text"], lang)}</p>')
@@ -495,7 +498,7 @@ def crumb_html(page):
         return ""
     links = [f'<a href="{url}">{html.escape(label, quote=False)}</a>' for label, url in steps[:-1]]
     links.append(f'<span aria-current="page">{html.escape(steps[-1][0], quote=False)}</span>')
-    return ('<nav class="crumb" aria-label="Fil d\'Ariane"><div class="wrap">'
+    return (f'<nav class="crumb" aria-label="{html.escape(UI[page["lang"]]["crumb"])}"><div class="wrap">'
             + ' <span aria-hidden="true">›</span> '.join(links) + "</div></nav>")
 
 
@@ -619,8 +622,8 @@ def page_html(page, other, before, after):
 {crumb_html(page)}
 <main id="main">{main_html(page)}</main>
 <footer class="footer"><div class="wrap footer__in"><div class="footer__id">{foot_brand}
-<p>{html.escape(ui["identity"], quote=False)}</p></div>
-<nav aria-label="Pied de page">{foot_links}</nav></div></footer>
+<p>{keep_together(html.escape(ui["identity"], quote=False))}</p></div>
+<nav aria-label="{ui["foot"]}">{foot_links}</nav></div></footer>
 <script src="/assets/site.js"></script>
 </body>
 </html>
@@ -704,6 +707,11 @@ def check(page, markup, known):
             problems.append(f"texte absent du rendu : {text[:90]}")
     if "Notes pour le design" in seen or "Composant :" in seen:
         problems.append("une consigne de design apparaît dans le texte")
+    for block in page["hero"] + [b for s in page["sections"] for b in s["blocks"]]:
+        if block["t"] == "table" and block["head"][0] == "Repère":
+            for kind in (row[3] if len(row) > 3 else "" for row in block["rows"]):
+                if kind not in KINDS:
+                    problems.append(f"nature de chiffre inconnue : {kind}")
     marks = len(re.findall(r'<mark class="ph">', markup))
     if marks != len(page["placeholders"]):
         problems.append(f"repères : {len(page['placeholders'])} dans la source, {marks} dans le rendu")
