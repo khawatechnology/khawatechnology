@@ -632,7 +632,7 @@ def page_html(page, other, before, after):
 <main id="main">{main_html(page)}</main>
 <footer class="footer"><div class="wrap footer__in"><p class="footer__id">{keep_together(html.escape(ui["identity"], quote=False))}</p>
 <nav aria-label="{ui["foot"]}">{foot_links}</nav></div></footer>
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
 """
