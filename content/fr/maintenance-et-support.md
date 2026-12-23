@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # Nous maintenons votre application et nous la remettons en ligne quand elle tombe
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous surveillons votre application, nous corrigeons ce qui casse et nous la remettons en ligne quand elle tombe. La plateforme e-commerce d'OR DU MONDE est sous notre responsabilité depuis 2019 et sa boutique en ligne dépasse 500 000 requêtes par jour en pointe.
+Khawa Technology est une société de développement logiciel fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous surveillons votre application, nous corrigeons ce qui casse et nous la remettons en ligne quand elle tombe. La plateforme e-commerce d'OR DU MONDE est sous notre responsabilité depuis 2019 et sa boutique en ligne dépasse 500 000 requêtes par jour en pointe.
 
 Si votre activité s'arrête quand votre application s'arrête, vous avez besoin de quelqu'un à appeler qui la connaît déjà. C'est ce que les équipes techniques appellent le run, ou la tierce maintenance applicative, et nous le prenons en charge pour vous.
 
@@ -86,8 +86,6 @@ Les comptes d'hébergement, de dépôt de code et de surveillance sont les vôtr
 
 Nous assurons aussi la maintenance d'une application que nous n'avons pas développée, après un audit et une phase de stabilisation. La plateforme d'OR DU MONDE en est un exemple : cette application de 2013 existait avant notre arrivée et elle est sous notre responsabilité depuis 2019.
 
-Nous reprenons et maintenons des applications en Ruby on Rails et en JavaScript ou TypeScript (Next.js, React), pas dans d'autres technologies. Si la vôtre est écrite dans une autre technologie, nous vous le disons dès le premier appel.
-
 [Reprise d'application](/reprise-application)
 
 > Composant : `prose-section`.
@@ -134,7 +132,7 @@ Non, nous ne promettons pas de taux de disponibilité. Par contre nous nous enga
 
 ### Pouvez-vous maintenir une application que vous n'avez pas développée ?
 
-Oui, après un audit et une phase de stabilisation. Nous reprenons et maintenons des applications en Ruby on Rails et en JavaScript ou TypeScript (Next.js, React), pas dans d'autres technologies.
+Oui, après un audit et une phase de stabilisation.
 
 ### Que se passe-t-il pendant vos congés ?
 

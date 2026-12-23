@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # We take over the application nobody dares to touch any more
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We take over old web applications that their team no longer dares to grow: we start with an audit, then we stabilize them and upgrade them without rewriting them. In 2019 we took over OR DU MONDE's e-commerce platform, an application from 2013 stuck on Rails 3 that now runs on Rails 8.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We take over old web applications that their team no longer dares to grow: we start with an audit, then we stabilize them and upgrade them without rewriting them. In 2019 we took over OR DU MONDE's e-commerce platform, an application from 2013 stuck on Rails 3 that now runs on Rails 8.
 
 You get back an application you can grow, without having to rewrite it. We can do the same work on a more recent application written with AI, which needs to be stabilized before going further.
 
@@ -100,12 +100,6 @@ Arnaud Lecus, Visorando
 
 > Composant : `prose-section`, suivie d'un `testimonial`, variante single.
 
-## The applications we take over
-
-We take over and maintain applications written in Ruby on Rails and in JavaScript or TypeScript (Next.js, React), not in other technologies. If yours is written in another technology, we tell you so on the first call.
-
-> Composant : `callout`, variante info.
-
 ## Frequently asked questions
 
 > Composant : `faq-accordion`.
@@ -120,7 +114,7 @@ Yes, we can take it over the same way as an old application, because we check co
 
 ### Which technologies do you take over?
 
-We take over and maintain applications written in Ruby on Rails and in JavaScript or TypeScript (Next.js, React), not in other technologies. For other requests we tell you so on the first call, which is free.
+Mostly applications written in Ruby on Rails and in JavaScript or TypeScript (Next.js, React). If yours is written in another technology, let's talk about it on the first call, which is free.
 
 ### Are we committed after the audit?
 

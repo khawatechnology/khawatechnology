@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # We maintain your application and bring it back online when it goes down
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We monitor your application, we fix what breaks and we bring it back online when it goes down. OR DU MONDE's e-commerce platform has been under our responsibility since 2019 and its online store peaks above 500,000 requests a day.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We monitor your application, we fix what breaks and we bring it back online when it goes down. OR DU MONDE's e-commerce platform has been under our responsibility since 2019 and its online store peaks above 500,000 requests a day.
 
 If your business stops when your application stops, you need someone to call who already knows it. This is what technical teams call the run, or third-party application maintenance, and we take charge of it for you.
 
@@ -86,8 +86,6 @@ The hosting, code repository and monitoring accounts are yours, and we operate t
 
 We also maintain an application we did not build, after an audit and a stabilization phase. OR DU MONDE's platform is an example: this application from 2013 existed before we arrived and it has been under our responsibility since 2019.
 
-We take over and maintain applications written in Ruby on Rails and in JavaScript or TypeScript (Next.js, React), not in other technologies. If yours is written in another technology, we tell you so on the first call.
-
 [Application takeover](/en/application-takeover)
 
 > Composant : `prose-section`.
@@ -134,7 +132,7 @@ No, we don't promise an uptime rate. On the other hand we commit to what we take
 
 ### Can you maintain an application you did not build?
 
-Yes, after an audit and a stabilization phase. We take over and maintain applications written in Ruby on Rails and in JavaScript or TypeScript (Next.js, React), not in other technologies.
+Yes, after an audit and a stabilization phase.
 
 ### What happens during your vacations?
 

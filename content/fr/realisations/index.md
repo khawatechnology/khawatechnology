@@ -11,7 +11,7 @@ schema: [CollectionPage]
 
 # Nos réalisations e-commerce et SaaS et ce qu'elles ont changé chez nos clients
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Cette page rassemble ce que notre travail a changé chez nos clients puis nos onze études de cas : pour Babasport le changement d'hébergement que nous avons mené en 2025 a réduit son coût de 72 %, et chez OR DU MONDE les erreurs que rencontraient les clients et les vendeurs à l'ajout au panier sont passées de 2 % à zéro.
+Khawa Technology est une société de développement logiciel fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Cette page rassemble ce que notre travail a changé chez nos clients puis nos onze études de cas : pour Babasport le changement d'hébergement que nous avons mené en 2025 a réduit son coût de 72 %, et chez OR DU MONDE les erreurs que rencontraient les clients et les vendeurs à l'ajout au panier sont passées de 2 % à zéro.
 
 Chaque chiffre est donné avec son client, sa date et ce que nous avons fait pour l'obtenir. Ceux qui mesurent la croissance d'un client sont présentés à part, car cette croissance est d'abord la sienne.
 

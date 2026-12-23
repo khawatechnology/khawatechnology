@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # An agentic workflow for your development team, without losing control of the code
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We use AI agents every day on our projects, including for our clients, and we can set up in your team the workflow we built for ourselves: agents that develop in parallel, an automatic code review on every change and documentation that stays up to date.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We use AI agents every day on our projects, including for our clients, and we can set up in your team the workflow we built for ourselves: agents that develop in parallel, an automatic code review on every change and documentation that stays up to date.
 
 Your developers have agents write the code and keep the technical decisions, with short and precise rules so that the code produced stays the code your team wants to maintain. At Kelvin, a Station F startup, we took part in 2026 in writing the rules given to the team's AI agents.
 

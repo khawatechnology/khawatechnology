@@ -1,6 +1,6 @@
 # Khawa Technology
 
-> Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We audit, take over, build and maintain online stores and SaaS applications in Ruby on Rails and TypeScript (Next.js, React), and we stay with our clients for years.
+> Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We audit, take over, build and maintain online stores and SaaS applications in Ruby on Rails and TypeScript (Next.js, React), and we stay with our clients for years.
 
 The site is in French at https://khawa.tech/ and in English under https://khawa.tech/en/.
 
@@ -11,8 +11,8 @@ The site is in French at https://khawa.tech/ and in English under https://khawa.
 
 ## What we take charge of
 
-- [Application takeover](https://khawa.tech/en/application-takeover): old applications nobody dares to touch any more. We can do the same work on a more recent application written with AI tools that needs to be stabilized. Ruby on Rails and JavaScript or TypeScript (Next.js, React) only.
-- Development: new features, marketplaces, partner APIs, first versions of a product, from spec to production, in Ruby on Rails and TypeScript. We can also build in Rust a service that has to be very fast or use little memory.
+- [Application takeover](https://khawa.tech/en/application-takeover): old applications nobody dares to touch any more. We can do the same work on a more recent application written with AI tools that needs to be stabilized. Mostly Ruby on Rails and JavaScript or TypeScript (Next.js, React).
+- Development: new features, marketplaces, partner APIs, first versions of a product, from spec to production, mostly in Ruby on Rails and TypeScript. We can also build mobile applications, and applications in Rust when they have to be very fast or use little memory.
 - [Maintenance and support](https://khawa.tech/en/maintenance-and-support): we monitor the application, fix what breaks and bring it back online when it goes down. What we take charge of and the response time are set in the contract; on-call cover on nights and weekends can be added. Hosting accounts and the code repository stay in the client's name.
 - [Agentic workflows](https://khawa.tech/en/agentic-workflows): setting up AI agents, automatic code review and up-to-date documentation in a client's development team.
 - [AI automation](https://khawa.tech/en/ai-automation): plugging AI into an existing application to take over one repetitive task, measured before going further.

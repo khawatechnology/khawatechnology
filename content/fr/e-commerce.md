@@ -11,7 +11,7 @@ schema: [ProfessionalService, Service, FAQPage, BreadcrumbList]
 
 # Développement e-commerce sur mesure, de l'audit à la maintenance
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous reprenons, faisons évoluer et maintenons des boutiques en ligne et des marketplaces en Ruby on Rails, Spree et Next.js, et nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019.
+Khawa Technology est une société de développement logiciel fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous reprenons, faisons évoluer et maintenons des boutiques en ligne et des marketplaces en Ruby on Rails, Spree et Next.js, et nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019.
 
 Votre boutique pèse dans votre chiffre d'affaires et vous avez besoin qu'elle tienne la charge les jours de pointe, que les paiements passent et que quelqu'un la connaisse vraiment. Vous nous en confiez la partie technique et vous pouvez vous concentrer sur vos produits et vos clients.
 
@@ -128,7 +128,7 @@ Nous travaillons au forfait et nous n'affichons pas de prix car chaque projet et
 
 ### Sur quelles technologies travaillez-vous ?
 
-Nous reprenons et maintenons des applications en Ruby on Rails et en JavaScript ou TypeScript (Next.js, React), pas dans d'autres technologies. Pour l'e-commerce, cela veut dire des boutiques et des marketplaces construites sur Spree ou Solidus, ou sur mesure, avec une boutique en Next.js quand elle est découplée du back-office. Si votre boutique tourne sur une autre plateforme, nous vous le disons dès le premier appel.
+Nous travaillons surtout en Ruby on Rails et en JavaScript ou TypeScript (Next.js, React). Pour l'e-commerce, cela veut dire des boutiques et des marketplaces construites sur Spree ou Solidus, ou sur mesure, avec une boutique en Next.js quand elle est découplée du back-office. Nous pouvons aussi développer une application mobile.
 
 ### Faut-il tout réécrire pour moderniser ma boutique ?
 

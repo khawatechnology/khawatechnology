@@ -11,7 +11,7 @@ schema: [AboutPage, Person, BreadcrumbList]
 
 # The team that follows your web project, in Strasbourg and in La Rochelle
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We are two developers and we stay with our clients for years: we have been the technical leads of OR DU MONDE's e-commerce platform since 2019 and Kelvin, a Station F startup, has called on us three times since 2024.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We are two developers and we stay with our clients for years: we have been the technical leads of OR DU MONDE's e-commerce platform since 2019 and Kelvin, a Station F startup, has called on us three times since 2024.
 
 [Book a free first call](/en/contact)
 
@@ -21,7 +21,7 @@ Khawa Technology is a web development company founded in 2016 by François Koess
 
 ### François Koessler
 
-Co-founder and lead developer · Strasbourg
+Co-founder and senior developer · Strasbourg
 
 François has been a web developer since 2012, first as a freelancer and then with Khawa Technology, and he is an INSA Lyon engineer, specialized in telecommunications. He started with online stores and a custom ERP for SMEs and online retailers, and today he helps startups, SMEs and e-commerce sites design and grow their Ruby on Rails and TypeScript applications, often over the long term.
 
@@ -29,9 +29,9 @@ He has also been the keyboard player of Happy Trigger, a progressive rock band, 
 
 ### Antoine Henry
 
-Co-founder and developer · La Rochelle
+Co-founder and senior developer · La Rochelle
 
-Antoine co-founded Khawa Technology with François in 2016 and he works from La Rochelle. He is an INSA Lyon engineer, specialized in computer science. Like François he has AI agents write the code and he checks the code produced.
+Antoine co-founded Khawa Technology with François in 2016 and he works from La Rochelle. He is an INSA Lyon engineer, specialized in computer science. He has AI agents write the code and he checks the code produced.
 
 He is also a drummer and guitarist, and he plays in a big band.
 

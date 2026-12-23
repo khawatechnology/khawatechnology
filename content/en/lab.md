@@ -11,7 +11,7 @@ schema: [CollectionPage, BreadcrumbList]
 
 # The lab, what we build for ourselves and what we learn there
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. Like many fellow developers, we first test the ways of working with AI agents on our own projects. This page presents these projects, what they taught us and where they stand.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. Like many fellow developers, we first test the ways of working with AI agents on our own projects. This page presents these projects, what they taught us and where they stand.
 
 What we learn here then serves our clients: the automatic code review, the documentation kept up to date and the agents in parallel come from these projects, and we can set them up in your team.
 

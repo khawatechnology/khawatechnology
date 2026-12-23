@@ -11,7 +11,7 @@ schema: [AboutPage, Person, BreadcrumbList]
 
 # L'équipe qui suit votre projet web, à Strasbourg et à La Rochelle
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous sommes deux développeurs et nous restons aux côtés de nos clients pendant des années : nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019 et Kelvin, startup de la Station F, a fait appel à nous trois fois depuis 2024.
+Khawa Technology est une société de développement logiciel fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous sommes deux développeurs et nous restons aux côtés de nos clients pendant des années : nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019 et Kelvin, startup de la Station F, a fait appel à nous trois fois depuis 2024.
 
 [Réserver un premier appel gratuit](/contact)
 
@@ -21,7 +21,7 @@ Khawa Technology est une société de développement web fondée en 2016 par Fra
 
 ### François Koessler
 
-Cofondateur et lead développeur · Strasbourg
+Cofondateur et développeur senior · Strasbourg
 
 François développe pour le web depuis 2012, d'abord en indépendant puis avec Khawa Technology, et il est ingénieur INSA Lyon, spécialité télécommunications. Il a commencé par des boutiques en ligne et un ERP sur mesure pour des PME et des e-commerçants, et il accompagne aujourd'hui des startups, des PME et des sites e-commerce dans la conception et l'évolution de leurs applications Ruby on Rails et TypeScript, souvent sur le long terme.
 
@@ -29,9 +29,9 @@ Il est aussi claviériste de Happy Trigger, un groupe de rock progressif, depuis
 
 ### Antoine Henry
 
-Cofondateur et développeur · La Rochelle
+Cofondateur et développeur senior · La Rochelle
 
-Antoine a cofondé Khawa Technology avec François en 2016 et il travaille depuis La Rochelle. Il est ingénieur INSA Lyon, spécialisé en informatique. Comme François il fait écrire le code par des agents IA et il vérifie le code produit.
+Antoine a cofondé Khawa Technology avec François en 2016 et il travaille depuis La Rochelle. Il est ingénieur INSA Lyon, spécialisé en informatique. Il fait écrire le code par des agents IA et il vérifie le code produit.
 
 Il est aussi batteur et guitariste, et il joue dans un big band.
 

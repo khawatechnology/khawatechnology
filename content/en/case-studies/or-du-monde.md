@@ -16,7 +16,7 @@ role: technical leads of the e-commerce platform
 
 At OR DU MONDE, the add-to-cart errors customers and sales staff ran into went from 2% to zero, and the application from 2013 that handles the online sales, production, stock and accounting of this Paris jeweler has moved up five major versions without a rewrite.
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We have been the technical leads of OR DU MONDE's e-commerce platform since 2019.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We have been the technical leads of OR DU MONDE's e-commerce platform since 2019.
 
 > Composant : `case-hero`.
 

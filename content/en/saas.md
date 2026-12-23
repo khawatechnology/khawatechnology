@@ -11,7 +11,7 @@ schema: [ProfessionalService, Service, FAQPage, BreadcrumbList]
 
 # Your custom SaaS application, from the idea to production
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We build custom SaaS applications in Ruby on Rails and TypeScript, from the first version you show your first customers to the product in production that we grow with your team.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We build custom SaaS applications in Ruby on Rails and TypeScript, from the first version you show your first customers to the product in production that we grow with your team.
 
 Whether you are starting from an idea with no technical co-founder or your application already has customers, you hand us the technical side and you can focus on your product and your sales.
 
@@ -190,7 +190,7 @@ We work at a fixed price and we don't display prices because every project and e
 
 ### Which technologies do you work with?
 
-We build in Ruby on Rails, with Hotwire or React and Next.js for the interface, and we can build in Rust a service that has to be very fast or use little memory. As for existing applications, we take over and maintain those written in Ruby on Rails and in JavaScript or TypeScript (Next.js, React), not in other technologies.
+We mostly build in Ruby on Rails, with Hotwire or React and Next.js for the interface. We can also build a mobile application, or an application in Rust when it has to be very fast or use little memory.
 
 ### What happens after the launch?
 

@@ -713,7 +713,7 @@ CATALOGUE = (
     (("company-facts",), "Fiche", "equipe.md", "La société"),
     (("project-card", "status-badge"), "Projets", "labo.md", "Nos projets"),
     (("tag-list",), "Technologies", "realisations/or-du-monde.md", "Technologies"),
-    (("callout",), "Encadré", "reprise-application.md", "Les applications que nous reprenons"),
+    (("callout",), "Encadré", "workflow-agentique.md", "Votre code et vos données"),
     (("prose-section",), "Texte", "equipe.md", "D'où vient le nom Khawa"),
     (("legal-text",), "Texte légal", "mentions-legales.md", "Éditeur du site"),
     (("contact-block",), "Contact", "contact.md", "Réserver votre appel"),

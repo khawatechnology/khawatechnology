@@ -11,7 +11,7 @@ schema: [WebPage, BreadcrumbList]
 
 # Legal notice
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. It publishes the khawa.tech website, and this page gives its legal notice.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. It publishes the khawa.tech website, and this page gives its legal notice.
 
 > Composant : `legal-text`, pour toute la page.
 

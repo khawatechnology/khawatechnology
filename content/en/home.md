@@ -11,7 +11,7 @@ schema: [ProfessionalService, WebSite, FAQPage]
 
 # We take charge of the technical side of your e-commerce or SaaS
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We audit, take over, build and maintain online stores and SaaS applications in Ruby on Rails and TypeScript, and we stay with our clients for years: we have been the technical leads of OR DU MONDE's e-commerce platform since 2019.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We audit, take over, build and maintain online stores and SaaS applications in Ruby on Rails and TypeScript, and we stay with our clients for years: we have been the technical leads of OR DU MONDE's e-commerce platform since 2019.
 
 You hand us the technical side of your web project and you can focus on your business: we grow your application and we are there when it has a problem.
 
@@ -213,7 +213,7 @@ We work at a fixed price, and we don't display prices because every project and 
 
 ### Which projects are we not the right choice for?
 
-We take over and maintain applications written in Ruby on Rails and in JavaScript or TypeScript (Next.js, React), not in other technologies. We don't do one-off fixes on an application we don't know either, because we always start with an audit. In both cases we tell you so on the first call.
+We don't do one-off fixes on an application we don't know, because we always start with an audit. If that is what you are looking for, we tell you so on the first call.
 
 ### Do you use AI to develop?
 

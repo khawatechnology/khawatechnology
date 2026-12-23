@@ -16,7 +16,7 @@ role: développement d'un ERP sur mesure
 
 Pour Fahrner, une entreprise qui fabrique des pièces techniques en plastique, nous avons développé de 2015 à 2016 un ERP sur mesure pour gérer la production, relié à un CRM pour la relation avec les clients et les fournisseurs.
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Cette mission a commencé avant la création de la société.
+Khawa Technology est une société de développement logiciel fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Cette mission a commencé avant la création de la société.
 
 > Composant : `case-hero`.
 

@@ -11,7 +11,7 @@ schema: [ProfessionalService, FAQPage, BreadcrumbList]
 
 # How we work, as a team of two and with AI agents
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. You talk directly to the person who builds your application, from the first call to production. Every engagement starts with an audit of your application, or with a scoping phase if you are starting from an idea.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. You talk directly to the person who builds your application, from the first call to production. Every engagement starts with an audit of your application, or with a scoping phase if you are starting from an idea.
 
 We have been the technical leads of OR DU MONDE's e-commerce platform since 2019 and Kelvin, a Station F startup, has called on us three times since 2024. Between 2018 and 2021, for Direct Market, a startup with no technical profile in-house, we built the marketplace on the strength of which it raised €1.7M.
 
@@ -75,7 +75,7 @@ These four steps are the same for a small request as for a longer project.
 
 You tell us about your project and we tell you whether we are the right people to help. The call lasts 15 to 30 minutes.
 
-If we are not the right choice, we tell you so during this call. We take over and maintain applications written in Ruby on Rails and in JavaScript or TypeScript (Next.js, React), not in other technologies. After the call we give you the price of the next step.
+If we are not the right choice, we tell you so during this call. After the call we give you the price of the next step.
 
 ### 2. An audit, or a scoping phase if you are starting from an idea
 

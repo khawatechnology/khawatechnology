@@ -16,7 +16,7 @@ role: technical lead of the application
 
 In 2025 we carried out two migrations for Babasport: the migration of its hosting cut the hosting cost by 72%, about €8,000 a year, and the migration of its payments cut payment fees by about 10%.
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. From 2020 to 2026 we were the technical leads of Babasport, a Paris marketplace for booking sports and leisure activities, which collected payments on behalf of its partners and paid them their share.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. From 2020 to 2026 we were the technical leads of Babasport, a Paris marketplace for booking sports and leisure activities, which collected payments on behalf of its partners and paid them their share.
 
 > Composant : `case-hero`.
 

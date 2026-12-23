@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # Custom software for record labels and recording studios
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We are also both musicians and, if you run an independent label or a recording studio, we can build the tools you are missing, from the online store to the area where your clients pick up their mixes.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We are also both musicians and, if you run an independent label or a recording studio, we can build the tools you are missing, from the online store to the area where your clients pick up their mixes.
 
 We play music and for years we have been building online stores and marketplaces for other trades: for Babasport, a marketplace for booking sports and leisure activities, the application handled 45,000 paid orders during our engagement.
 
@@ -21,7 +21,7 @@ We play music and for years we have been building online stores and marketplaces
 
 ## Developers who are also musicians
 
-François has been the keyboard player of Happy Trigger, a progressive rock band, since 2022, and he is the one who records the band and who mixes and masters its tracks in Ableton Live. Under the name Yellow Dog he also produces and mixes, as an amateur, his own techno and trance tracks. Antoine is a drummer and guitarist and he plays in a big band.
+François has been the keyboard player of Happy Trigger, a progressive rock band, since 2022, and he is the one who records the band and who mixes and masters its tracks in Ableton Live. Under the name YLLW DOG he also produces and mixes, as an amateur, his own techno and trance tracks. Antoine is a drummer and guitarist and he plays in a big band.
 
 So François knows what a recording session and a mix take, because he does them himself.
 

@@ -16,7 +16,7 @@ role: reinforcing Carrefour's development teams
 
 From 2018 to 2019 we built promotion calculation modules and connectors to marketplaces, including JD.com, for Carrefour Grands Vins, Carrefour's online wine store.
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We came in to reinforce Carrefour's development teams.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We came in to reinforce Carrefour's development teams.
 
 > Composant : `case-hero`.
 

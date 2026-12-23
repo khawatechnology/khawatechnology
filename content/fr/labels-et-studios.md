@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # Des logiciels sur mesure pour les labels et les studios d'enregistrement
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous sommes aussi musiciens tous les deux et, si vous dirigez un label indépendant ou un studio d'enregistrement, nous pouvons développer les outils qui vous manquent, de la boutique en ligne à l'espace où vos clients récupèrent leurs mixes.
+Khawa Technology est une société de développement logiciel fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous sommes aussi musiciens tous les deux et, si vous dirigez un label indépendant ou un studio d'enregistrement, nous pouvons développer les outils qui vous manquent, de la boutique en ligne à l'espace où vos clients récupèrent leurs mixes.
 
 Nous pratiquons la musique et nous développons depuis des années des boutiques en ligne et des marketplaces pour d'autres métiers : pour Babasport, une marketplace de réservation d'activités sportives et de loisirs, l'application a traité 45 000 commandes payées pendant notre mission.
 
@@ -21,7 +21,7 @@ Nous pratiquons la musique et nous développons depuis des années des boutiques
 
 ## Des développeurs qui sont aussi musiciens
 
-François est claviériste de Happy Trigger, un groupe de rock progressif, depuis 2022, et c'est lui qui enregistre le groupe et qui mixe et masterise ses morceaux sous Ableton Live. Sous le nom Yellow Dog il produit et mixe aussi, en amateur, ses propres morceaux de techno et de trance. Antoine est batteur et guitariste et il joue dans un big band.
+François est claviériste de Happy Trigger, un groupe de rock progressif, depuis 2022, et c'est lui qui enregistre le groupe et qui mixe et masterise ses morceaux sous Ableton Live. Sous le nom YLLW DOG il produit et mixe aussi, en amateur, ses propres morceaux de techno et de trance. Antoine est batteur et guitariste et il joue dans un big band.
 
 François sait donc ce que demandent une session d'enregistrement et un mix pour les faire lui-même.
 

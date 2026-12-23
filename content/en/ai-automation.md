@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # Hand a repetitive task to AI, in the application you already use
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We can plug AI into your existing application to take over a repetitive task that costs your teams time, for example sorting support requests or writing product descriptions. We start with a single task and measure the result before going further.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We can plug AI into your existing application to take over a repetitive task that costs your teams time, for example sorting support requests or writing product descriptions. We start with a single task and measure the result before going further.
 
 Automating business processes is not new to us: at Direct Market, the closing of each sales cycle already validated the orders and generated the accounting and logistics documents, without AI.
 

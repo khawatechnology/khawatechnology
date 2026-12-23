@@ -16,7 +16,7 @@ role: building a custom ERP
 
 From 2015 to 2016 we built a custom ERP for Fahrner, a company that manufactures technical plastic parts, to manage its production, connected to a CRM for the relationship with customers and suppliers.
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. This engagement started before the company was founded.
+Khawa Technology is a software development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. This engagement started before the company was founded.
 
 > Composant : `case-hero`.
 

@@ -11,7 +11,7 @@ schema: [ProfessionalService, WebSite, FAQPage]
 
 # Nous prenons en charge la technique de votre e-commerce ou de votre SaaS
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous auditons, reprenons, développons et maintenons des boutiques en ligne et des applications SaaS en Ruby on Rails et TypeScript, et nous restons aux côtés de nos clients pendant des années : nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019.
+Khawa Technology est une société de développement logiciel fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous auditons, reprenons, développons et maintenons des boutiques en ligne et des applications SaaS en Ruby on Rails et TypeScript, et nous restons aux côtés de nos clients pendant des années : nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019.
 
 Vous nous confiez la partie technique de votre projet web et vous pouvez vous concentrer sur votre activité : nous faisons évoluer votre application et nous sommes là quand elle a un problème.
 
@@ -211,7 +211,7 @@ Nous travaillons au forfait, et nous n'affichons pas de prix car chaque projet e
 
 ### Pour quels projets ne sommes-nous pas le bon choix ?
 
-Nous reprenons et maintenons des applications en Ruby on Rails et en JavaScript ou TypeScript (Next.js, React), pas dans d'autres technologies. Nous ne faisons pas non plus de dépannage ponctuel sur une application que nous ne connaissons pas, car nous commençons toujours par un audit. Dans les deux cas nous vous le disons dès le premier appel.
+Nous ne faisons pas de dépannage ponctuel sur une application que nous ne connaissons pas, car nous commençons toujours par un audit. Si c'est ce que vous cherchez, nous vous le disons dès le premier appel.
 
 ### Utilisez-vous l'IA pour développer ?
 
