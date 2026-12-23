@@ -1,3 +1,5 @@
+import re
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -22,7 +24,12 @@ class Figures(unittest.TestCase):
     def test_unknown_kind_is_a_problem(self):
         page = {"src": "fr/x.md", "placeholders": [], "hero": [], "sections": [{"title": "T", "blocks": [
             {"t": "table", "head": ["Repère", "Légende", "Détail", "Nature"], "rows": [ROW + ["croissance client"]]}]}]}
-        self.assertTrue(any("nature de chiffre inconnue : croissance client" in p for p in build.check(page, "", set())))
+        self.assertIn("fr/x.md · nature de chiffre inconnue : croissance client (1,7 M€)", build.check(page, "", set()))
+
+    def test_missing_kind_names_the_figure(self):
+        page = {"src": "fr/x.md", "placeholders": [], "hero": [
+            {"t": "table", "head": ["Repère", "Légende", "Détail"], "rows": [ROW]}], "sections": []}
+        self.assertIn("fr/x.md · nature de chiffre inconnue : aucune (1,7 M€)", build.check(page, "", set()))
 
     def test_unknown_kind_is_never_shown_as_our_work(self):
         tile = stats("croissance client", "fr")
@@ -37,6 +44,14 @@ class Ecommerce(unittest.TestCase):
         self.assertIn(nb, build.quote_html({"lines": ["Notre e-commerce"], "by": "Ada, CTO"}))
         self.assertEqual(build.inline("[E-commerce](/e-commerce)", "fr"),
                          '<a href="/e-commerce"><span class="nb">E-commerce</span></a>')
+
+    def test_never_breaks_in_the_breadcrumb_the_menu_and_the_footer(self):
+        nb = '<span class="nb">E-commerce</span>'
+        page = build.load(build.CONTENT / "fr" / "e-commerce.md", "fr")
+        self.assertIn(f'<span aria-current="page">{nb}</span>', build.crumb_html(page))
+        self.assertIn(f'aria-current="page">{nb}</a>', build.nav_html(page, page))
+        with mock.patch.dict(build.UI["fr"], identity="E-commerce et SaaS"):
+            self.assertIn(f'<p class="footer__id">{nb} et SaaS</p>', build.page_html(page, page, None, None))
 
     def test_related_words_never_break(self):
         self.assertIn('<span class="nb">e-commerçants</span>', build.inline("des e-commerçants", "fr"))
@@ -109,6 +124,21 @@ class Catalogue(unittest.TestCase):
                                 for p in build.check_components(self.pages)))
             build.components_html(self.pages)
 
+    def test_a_lost_opening_has_a_clear_message(self):
+        with mock.patch.object(build, "CATALOGUE", ((("case-hero",), "Ouverture", "accueil.md", None),)):
+            self.assertIn("Exemple introuvable : ouverture", build.components_html(self.pages))
+
+    def test_colours_are_those_of_the_stylesheet(self):
+        root = re.search(r":root {(.*?)}", (build.STATIC / "site.css").read_text(), re.S).group(1)
+        tokens = {name: value.upper() for name, value in re.findall(r"--([a-z-]+): (#[0-9a-f]{6});", root)}
+        tokens.pop("paper")
+        self.assertEqual({name: value for name, value, _ in build.COLOURS}, tokens)
+
+    def test_type_samples_take_their_size_from_the_stylesheet(self):
+        preview = (build.PREVIEW / "preview.css").read_text()
+        for selector, token in ((".scale h1", "page-title"), (".scale h3", "card-title"), (".scale .lead", "lead")):
+            self.assertIn(f"{selector} {{\n  font-size: var(--{token}-size);", preview)
+
     def test_a_sample_without_its_component_is_a_problem(self):
         with mock.patch.object(build, "CATALOGUE", ((("tag-list",), "Technologies", "accueil.md", "Votre projet"),)):
             self.assertTrue(any("exemple introuvable : accueil.md · Votre projet" in p
@@ -124,7 +154,7 @@ class Catalogue(unittest.TestCase):
 
     def test_every_link_of_the_menu_has_its_target(self):
         page = build.components_html(self.pages)
-        targets = build.re.findall(r'<a href="#([a-z0-9-]+)"', page)
+        targets = re.findall(r'<a href="#([a-z0-9-]+)"', page)
         self.assertEqual(len(targets), len(build.CATALOGUE))
         for target in targets:
             self.assertEqual(page.count(f'id="{target}"'), 1, target)
@@ -136,24 +166,42 @@ class Catalogue(unittest.TestCase):
 
 
 class Output(unittest.TestCase):
-    def build(self, final):
-        with tempfile.TemporaryDirectory() as folder:
-            out = Path(folder) / "out"
-            with mock.patch.multiple(build, FINAL=final, DIST=out, PUBLIC=out):
-                _, problems = build.build()
-            return problems, (out / "composants/index.html").exists(), (out / "sitemap.xml").read_text()
+    """Runs on a copy of the content without its placeholders: a draft must not fail these tests."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.content, self.out = Path(folder.name) / "content", Path(folder.name) / "out"
+        shutil.copytree(build.CONTENT, self.content)
+        for path in self.content.rglob("*.md"):
+            path.write_text(build.PLACEHOLDER.sub("texte", path.read_text()))
+
+    def build(self, final, **changes):
+        with mock.patch.multiple(build, FINAL=final, CONTENT=self.content, DIST=self.out, PUBLIC=self.out, **changes):
+            return build.build()[1]
 
     def test_components_page_is_in_the_preview_only(self):
         for final in (False, True):
-            problems, exists, sitemap = self.build(final)
-            self.assertEqual((problems, exists), ([], not final))
-            self.assertNotIn("composants", sitemap)
+            self.assertEqual(self.build(final), [])
+            self.assertEqual((self.out / "composants/index.html").exists(), not final)
+            self.assertNotIn("composants", (self.out / "sitemap.xml").read_text())
+
+    def test_ids_are_unique_on_the_components_page(self):
+        self.build(False)
+        ids = re.findall(r' id="([^"]+)"', (self.out / "composants/index.html").read_text())
+        self.assertEqual(sorted(ids), sorted(set(ids)))
 
     def test_final_writes_nothing_when_a_component_is_unknown(self):
-        with tempfile.TemporaryDirectory() as folder, mock.patch.multiple(
-                build, FINAL=True, PUBLIC=Path(folder) / "out", CATALOGUE=build.CATALOGUE[:-2]):
-            self.assertEqual(build.build()[0], 0)
-            self.assertFalse((Path(folder) / "out").exists())
+        problems = self.build(True, CATALOGUE=build.CATALOGUE[:-2])
+        self.assertTrue(problems)
+        self.assertTrue(all("composant absent du catalogue : cta-banner" in p for p in problems), problems)
+        self.assertFalse(self.out.exists())
+
+    def test_final_writes_nothing_while_a_placeholder_remains(self):
+        page = self.content / "fr" / "saas.md"
+        page.write_text(page.read_text() + "\n[à compléter : un chiffre]\n")
+        self.assertIn("fr/saas.md · repère à compléter : [à compléter : un chiffre]", self.build(True))
+        self.assertFalse(self.out.exists())
 
 
 if __name__ == "__main__":

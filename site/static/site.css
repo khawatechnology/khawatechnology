@@ -47,6 +47,9 @@
   --paper: #ffffff;
   --title: Jost, "Jost fallback", sans-serif;
   --text: "Atkinson Hyperlegible Next", "Atkinson fallback", sans-serif;
+  --page-title-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+  --card-title-size: 1.35rem;
+  --lead-size: 1.05rem;
   --measure: 32.8rem;
   --cut: 14px;
   --logo: 68px;
@@ -467,7 +470,7 @@ p {
     background: var(--paper);
     border: 1px solid var(--teal);
     border-top-width: 3px;
-    box-shadow: 0 12px 28px rgb(10 34 64 / 0.12);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--night) 12%, transparent);
   }
 
   .lang {
@@ -522,13 +525,13 @@ p {
 }
 
 .hero h1 {
-  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+  font-size: var(--page-title-size);
 }
 
 .hero .lead {
   max-width: 35.5rem;
   margin-top: 1.1rem;
-  font-size: 1.05rem;
+  font-size: var(--lead-size);
 }
 
 .hero__more {
@@ -593,6 +596,10 @@ p {
   color: var(--paper);
 }
 
+.hero--home a:not(.btn) {
+  color: var(--paper);
+}
+
 .hero--home :focus-visible {
   outline-color: var(--paper);
 }
@@ -622,13 +629,16 @@ p {
     padding-block: 3.5rem 4rem;
   }
 
+  :root {
+    --lead-size: 1.15rem;
+  }
+
   .hero__in {
     max-width: 39rem;
   }
 
   .hero .lead {
     margin-top: 1.25rem;
-    font-size: 1.15rem;
   }
 
   .hero__facts {
@@ -640,7 +650,7 @@ p {
   }
 
   .hero--home h1 {
-    width: 45rem;
+    width: min(45rem, 100vw - 4rem);
     font-size: 3.5rem;
   }
 
@@ -849,7 +859,7 @@ p {
 }
 
 .card h3 {
-  font-size: 1.35rem;
+  font-size: var(--card-title-size);
 }
 
 .card h3 + * {

@@ -473,7 +473,7 @@ def nav_html(page, other):
 
     def link(label, url):
         current = ' aria-current="page"' if url == slug else ""
-        return f'<a href="{url}"{current}>{html.escape(label, quote=False)}</a>'
+        return f'<a href="{url}"{current}>{keep_together(html.escape(label, quote=False))}</a>'
 
     groups = "".join(
         f'<details class="menu"><summary>{html.escape(name, quote=False)}</summary><div class="menu__panel">'
@@ -504,8 +504,8 @@ def crumb_html(page):
     steps = trail(page)
     if not steps:
         return ""
-    links = [f'<a href="{url}">{html.escape(label, quote=False)}</a>' for label, url in steps[:-1]]
-    links.append(f'<span aria-current="page">{html.escape(steps[-1][0], quote=False)}</span>')
+    links = [f'<a href="{url}">{keep_together(html.escape(label, quote=False))}</a>' for label, url in steps[:-1]]
+    links.append(f'<span aria-current="page">{keep_together(html.escape(steps[-1][0], quote=False))}</span>')
     return (f'<nav class="crumb" aria-label="{html.escape(UI[page["lang"]]["crumb"])}"><div class="wrap">'
             + ' <span aria-hidden="true">›</span> '.join(links) + "</div></nav>")
 
@@ -754,7 +754,7 @@ def components_html(pages):
         menu.append(f'<a href="#{anchor}">{label}</a>')
         found = sample(pages, names, src, title)
         if found is None:
-            markup = f'<section class="section"><div class="wrap"><p>Exemple introuvable : {title}</p></div></section>'
+            markup = f'<section class="section"><div class="wrap"><p>Exemple introuvable : {title or "ouverture"}</p></div></section>'
         else:
             page, section = found
             markup = section_html(section, "fr", is_home(page)) if section else hero_html(page)
@@ -762,14 +762,15 @@ def components_html(pages):
         entries.append(f'<div class="cat" id="{anchor}"><div class="wrap">{codes} <span>{label} · {src}</span></div></div>{markup}')
     samples = "".join(entries).replace(f'<form class="form" method="POST" action="{FORM_ACTION}">',
                                        '<form class="form"><fieldset disabled>').replace("</form>", "</fieldset></form>")
-    colours = "".join(f'<li><i style="background:{value}"></i><b>{name}</b><code>{value}</code><span>{use}</span></li>'
+    colours = "".join(f'<li><i style="background:var(--{name})"></i><b>{name}</b><code>{value}</code><span>{use}</span></li>'
                       for name, value, use in COLOURS)
     scale = "".join(f'<div><dt>{note}</dt><dd><{tag} class="{cls}">{text}</{tag}></dd></div>' for tag, cls, text, note in TYPE)
     missing = "".join(f"<li><code>{name}</code></li>" for name in NOT_BUILT)
+    logo = brand_svg("logo").replace('id="lt"', 'id="lt-sample"').replace("url(#lt)", "url(#lt-sample)")
     return (f'<section class="section"><div class="wrap"><h1>Composants</h1><p class="links">{" ".join(menu)}</p></div></section>'
             f'<section class="section"><div class="wrap"><h2>Couleurs</h2><ul class="swatches">{colours}</ul></div></section>'
             f'<section class="section"><div class="wrap"><h2>Typographie</h2><dl class="scale">{scale}</dl></div></section>'
-            f'<section class="section"><div class="wrap"><h2>Logo</h2><div>{brand_svg("logo")}</div>'
+            f'<section class="section"><div class="wrap"><h2>Logo</h2><div>{logo}</div>'
             '<p><code>site/brand/logo.svg</code></p></div></section>'
             '<section class="section"><div class="wrap"><h2>Boutons et liens</h2><p class="links">'
             '<a class="btn btn--primary" href="/contact">Réserver un appel</a>'
@@ -820,9 +821,10 @@ def check(page, markup, known):
         problems.append("une consigne de design apparaît dans le texte")
     for block in page["hero"] + [b for s in page["sections"] for b in s["blocks"]]:
         if block["t"] == "table" and block["head"][0] == "Repère":
-            for kind in (row[3] if len(row) > 3 else "" for row in block["rows"]):
+            for row in block["rows"]:
+                kind = row[3] if len(row) > 3 else ""
                 if kind not in KINDS:
-                    problems.append(f"nature de chiffre inconnue : {kind}")
+                    problems.append(f"nature de chiffre inconnue : {kind or 'aucune'} ({row[0]})")
     marks = len(re.findall(r'<mark class="ph">', markup))
     if marks != len(page["placeholders"]):
         problems.append(f"repères : {len(page['placeholders'])} dans la source, {marks} dans le rendu")
