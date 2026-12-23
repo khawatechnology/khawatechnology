@@ -6,6 +6,7 @@ https://khawatechnology.netlify.com/* https://khawa.tech/:splat 301!
 /contactez-nous   /contact              301
 /contact-us       /en/contact           301
 /legal-notice     /en/legal-notice      301
+/khawa-technology.pdf  /                301
 
 # Articles and tags
 /articles         /                     301
