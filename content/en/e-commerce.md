@@ -11,7 +11,7 @@ schema: [ProfessionalService, Service, FAQPage, BreadcrumbList]
 
 # Custom e-commerce development, from audit to maintenance
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. We take over, grow and maintain online stores and marketplaces in Ruby on Rails, Spree and Next.js, and we have been the technical leads of OR DU MONDE's e-commerce platform since 2019.
+Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We take over, grow and maintain online stores and marketplaces in Ruby on Rails, Spree and Next.js, and we have been the technical leads of OR DU MONDE's e-commerce platform since 2019.
 
 Your store weighs in your revenue and you need it to hold the load on peak days, payments to go through and someone who really knows it. You hand us its technical side and you can focus on your products and your customers.
 
@@ -144,7 +144,7 @@ Our maintenance covers working hours, with a response time set in the contract. 
 
 ### Do I depend on a single person?
 
-Each project is followed by one of us, and the other knows it well enough to take over. Cover during our vacations is part of what we set together in the contract, and your hosting accounts and your code repository stay in your name.
+Your project is handled by François or Antoine, and we both know it well enough to cover for each other. Cover during our vacations is part of what we set together in the contract, and your hosting accounts and your code repository stay in your name.
 
 ## A free first call
 

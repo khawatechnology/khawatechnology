@@ -11,7 +11,7 @@ schema: [ProfessionalService, FAQPage, BreadcrumbList]
 
 # How we work, as a team of two and with AI agents
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. You talk directly to the person who builds your application, from the first call to production. Every engagement starts with an audit of your application, or with a scoping phase if you are starting from an idea.
+Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. You talk directly to the person who builds your application, from the first call to production. Every engagement starts with an audit of your application, or with a scoping phase if you are starting from an idea.
 
 We have been the technical leads of OR DU MONDE's e-commerce platform since 2019 and Kelvin, a Station F startup, has called on us three times since 2024. Between 2018 and 2021, for Direct Market, a startup with no technical profile in-house, we built the marketplace on the strength of which it raised €1.7M.
 
@@ -23,7 +23,7 @@ We have been the technical leads of OR DU MONDE's e-commerce platform since 2019
 
 In an agency, your project changes hands: a project manager gathers the requirements, a designer draws the screens, developers write the code. Information gets lost at every handoff, and that comes at a cost.
 
-With us, you talk directly to the person who writes the code, from requirements to production: specs, design, development, tests, documentation and deployment. Each project is followed by one of us, and the other knows it well enough to take over.
+With us, you talk directly to the person who writes the code, from requirements to production: specs, design, development, tests, documentation and deployment. Your project is handled by François or Antoine, and we both know it well enough to cover for each other.
 
 If you have a team, we fit into your organization and your tools and take features from spec to production. You follow progress in your tickets. At Kelvin we worked within the technical team, with its Shape Up method.
 
@@ -127,7 +127,7 @@ Guillaume Ebelmann, President of WhiteQuest
 
 ### Who will be our contact?
 
-The person who builds your application, from the first call to production. Each project is followed by one of us, and the other knows it well enough to take over.
+The person who builds your application, from the first call to production. Your project is handled by François or Antoine, and we both know it well enough to cover for each other.
 
 ### Is an AI writing our application?
 
@@ -147,7 +147,7 @@ We work at a fixed price and we don't display prices because every project and e
 
 ### Where are you based, and do you work remotely?
 
-Our head office is in Souffelweyersheim, near Strasbourg, and Antoine works from La Rochelle, so we are on Central European Time. We work remotely with our clients, in France and abroad, in French or in English.
+We are based in Strasbourg, and Antoine works from La Rochelle, so we are on Central European Time. We work remotely with our clients, in France and abroad, in French or in English.
 
 ## A free first call
 

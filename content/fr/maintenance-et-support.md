@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # Nous maintenons votre application et nous la remettons en ligne quand elle tombe
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Nous surveillons votre application, nous corrigeons ce qui casse et nous la remettons en ligne quand elle tombe. La plateforme e-commerce d'OR DU MONDE est sous notre responsabilité depuis 2019 et sa boutique en ligne dépasse 500 000 requêtes par jour en pointe.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous surveillons votre application, nous corrigeons ce qui casse et nous la remettons en ligne quand elle tombe. La plateforme e-commerce d'OR DU MONDE est sous notre responsabilité depuis 2019 et sa boutique en ligne dépasse 500 000 requêtes par jour en pointe.
 
 Si votre activité s'arrête quand votre application s'arrête, vous avez besoin de quelqu'un à appeler qui la connaît déjà. C'est ce que les équipes techniques appellent le run, ou la tierce maintenance applicative, et nous le prenons en charge pour vous.
 
@@ -70,7 +70,7 @@ La couverture de base est celle des heures ouvrées. Le délai de réponse se di
 
 ### Le relais entre nous deux
 
-Chaque projet est suivi par l'un de nous deux et l'autre le connaît assez pour prendre le relais. Pendant les congés de l'un, c'est l'autre qui vous répond.
+Votre projet est suivi par François ou Antoine, et nous le connaissons tous les deux assez bien pour nous relayer. Pendant les congés de l'un, c'est l'autre qui vous répond.
 
 ### Les nuits et les week-ends, en option
 
@@ -138,7 +138,7 @@ Oui, après un audit et une phase de stabilisation. Nous reprenons et maintenons
 
 ### Que se passe-t-il pendant vos congés ?
 
-Chaque projet est suivi par l'un de nous deux et l'autre le connaît assez pour prendre le relais. Pendant les congés de l'un, c'est l'autre qui vous répond, et ce relais est écrit dans le contrat.
+Votre projet est suivi par François ou Antoine, et nous le connaissons tous les deux assez bien pour nous relayer. Pendant les congés de l'un, c'est l'autre qui vous répond, et ce relais est écrit dans le contrat.
 
 ### Combien coûte la maintenance ?
 

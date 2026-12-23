@@ -11,7 +11,7 @@ schema: [ProfessionalService, FAQPage, BreadcrumbList]
 
 # Comment nous travaillons, à deux et avec des agents IA
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Vous échangez directement avec la personne qui développe votre application, du premier appel à la mise en production. Toute prestation commence par un audit de votre application, ou par un cadrage si vous partez d'une idée.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Vous échangez directement avec la personne qui développe votre application, du premier appel à la mise en production. Toute prestation commence par un audit de votre application, ou par un cadrage si vous partez d'une idée.
 
 Nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019 et Kelvin, startup de la Station F, a fait appel à nous trois fois depuis 2024. Entre 2018 et 2021 nous avons développé pour Direct Market, une startup sans profil technique en interne, la marketplace sur la base de laquelle elle a levé 1,7 M€.
 
@@ -23,7 +23,7 @@ Nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE de
 
 Dans une agence, votre projet passe de main en main : un chef de projet recueille le besoin, un designer dessine les écrans, des développeurs codent. À chaque relais de l'information se perd et tout cela a un coût.
 
-Avec nous, vous échangez directement avec la personne qui développe, du besoin à la mise en production : specs, design, développement, tests, documentation et déploiement. Chaque projet est suivi par l'un de nous deux et l'autre le connaît assez pour prendre le relais.
+Avec nous, vous échangez directement avec la personne qui développe, du besoin à la mise en production : specs, design, développement, tests, documentation et déploiement. Votre projet est suivi par François ou Antoine, et nous le connaissons tous les deux assez bien pour nous relayer.
 
 Si vous avez une équipe, nous nous intégrons à votre organisation et à vos outils et nous prenons en charge des fonctionnalités de la spec à la mise en production. Vous suivez l'avancement dans vos tickets. Chez Kelvin nous avons travaillé au sein de l'équipe technique, avec sa méthode Shape Up.
 
@@ -127,7 +127,7 @@ Guillaume Ebelmann, Président de WhiteQuest
 
 ### Qui sera notre interlocuteur ?
 
-La personne qui développe votre application, du premier appel à la mise en production. Chaque projet est suivi par l'un de nous deux et l'autre le connaît assez pour prendre le relais.
+La personne qui développe votre application, du premier appel à la mise en production. Votre projet est suivi par François ou Antoine, et nous le connaissons tous les deux assez bien pour nous relayer.
 
 ### Est-ce une IA qui écrit notre application ?
 

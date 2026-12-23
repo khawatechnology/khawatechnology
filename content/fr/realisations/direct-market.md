@@ -16,7 +16,7 @@ role: développement de la plateforme à la place d'une équipe technique qui n'
 
 Direct Market a levé 1,7 M€ sur la base du logiciel que nous lui avons livré, et en mai 2021 sa marketplace comptait 300 producteurs, 2 000 produits référencés et 10 000 commandes passées.
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. D'octobre 2018 à décembre 2021 nous avons développé cette marketplace entre producteurs locaux et hypermarchés pour une startup strasbourgeoise qui n'avait aucun profil technique en interne.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. D'octobre 2018 à décembre 2021 nous avons développé cette marketplace entre producteurs locaux et hypermarchés pour une startup strasbourgeoise qui n'avait aucun profil technique en interne.
 
 > Composant : `case-hero`.
 

@@ -16,7 +16,7 @@ role: évolution de l'application et conseil sur son infrastructure
 
 En 2017 nous avons fait évoluer LabQuest, l'application de WhiteQuest, et nous avons conseillé l'entreprise sur l'évolution de son infrastructure de production.
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle.
 
 WhiteQuest crée un simulateur 3D pour le travail en salle blanche.
 

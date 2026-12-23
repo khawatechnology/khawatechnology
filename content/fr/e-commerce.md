@@ -11,7 +11,7 @@ schema: [ProfessionalService, Service, FAQPage, BreadcrumbList]
 
 # Développement e-commerce sur mesure, de l'audit à la maintenance
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Nous reprenons, faisons évoluer et maintenons des boutiques en ligne et des marketplaces en Ruby on Rails, Spree et Next.js, et nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous reprenons, faisons évoluer et maintenons des boutiques en ligne et des marketplaces en Ruby on Rails, Spree et Next.js, et nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019.
 
 Votre boutique pèse dans votre chiffre d'affaires et vous avez besoin qu'elle tienne la charge les jours de pointe, que les paiements passent et que quelqu'un la connaisse vraiment. Vous nous en confiez la partie technique et vous pouvez vous concentrer sur vos produits et vos clients.
 
@@ -144,7 +144,7 @@ Notre maintenance couvre les heures ouvrées, avec un délai de réponse fixé d
 
 ### Est-ce que je dépends d'une seule personne ?
 
-Chaque projet est suivi par l'un de nous deux et l'autre le connaît assez pour prendre le relais. Le relais pendant nos congés fait partie de ce que nous fixons ensemble dans le contrat, et vos comptes d'hébergement comme votre dépôt de code restent à votre nom.
+Votre projet est suivi par François ou Antoine, et nous le connaissons tous les deux assez bien pour nous relayer. Le relais pendant nos congés fait partie de ce que nous fixons ensemble dans le contrat, et vos comptes d'hébergement comme votre dépôt de code restent à votre nom.
 
 ## Un premier appel gratuit
 

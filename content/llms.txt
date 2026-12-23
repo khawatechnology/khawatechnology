@@ -1,6 +1,6 @@
 # Khawa Technology
 
-> Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. We audit, take over, build and maintain online stores and SaaS applications in Ruby on Rails and TypeScript (Next.js, React), and we stay with our clients for years.
+> Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We audit, take over, build and maintain online stores and SaaS applications in Ruby on Rails and TypeScript (Next.js, React), and we stay with our clients for years.
 
 The site is in French at https://khawa.tech/ and in English under https://khawa.tech/en/.
 

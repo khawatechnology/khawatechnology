@@ -16,7 +16,7 @@ role: code audit, then refactoring
 
 In 2017 Visorando, a site for creating and sharing hikes, had trouble evolving its application and entrusted us with the audit of its code.
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. We identified the problems and proposed solutions, with recommendations and refactoring examples, then we carried out this refactoring in the code.
+Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We identified the problems and proposed solutions, with recommendations and refactoring examples, then we carried out this refactoring in the code.
 
 > Composant : `case-hero`.
 

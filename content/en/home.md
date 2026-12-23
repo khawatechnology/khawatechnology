@@ -11,7 +11,7 @@ schema: [ProfessionalService, WebSite, FAQPage]
 
 # We take charge of the technical side of your e-commerce or SaaS
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. We audit, take over, build and maintain online stores and SaaS applications in Ruby on Rails and TypeScript, and we stay with our clients for years: we have been the technical leads of OR DU MONDE's e-commerce platform since 2019.
+Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We audit, take over, build and maintain online stores and SaaS applications in Ruby on Rails and TypeScript, and we stay with our clients for years: we have been the technical leads of OR DU MONDE's e-commerce platform since 2019.
 
 You hand us the technical side of your web project and you can focus on your business: we grow your application and we are there when it has a problem.
 
@@ -124,7 +124,7 @@ At Kelvin, each team configures the French renovation subsidies (Éco-PTZ, MaPri
 
 In an agency, your project changes hands: a project manager gathers the requirements, a designer draws the screens, developers write the code. Information gets lost at every handoff, and that comes at a cost.
 
-With us, you talk directly to the person who writes the code, from requirements to production: specs, design, development, tests, documentation and deployment. Each project is followed by one of us, and the other knows it well enough to take over.
+With us, you talk directly to the person who writes the code, from requirements to production: specs, design, development, tests, documentation and deployment. Your project is handled by François or Antoine, and we both know it well enough to cover for each other.
 
 As a team of two, this wasn't sustainable as long as we had to write every line ourselves. Now AI agents write the code and we stay in charge of technical decisions: we set the architecture, review every line of code and put automated tests in place.
 
@@ -193,7 +193,7 @@ Arnaud Lecus, Visorando
 
 ## The team
 
-François Koessler has been a web developer since 2012, first as a freelancer and then with Khawa Technology, and he is an INSA Lyon engineer. Antoine Henry is also an INSA Lyon engineer, in computer science. We have known each other since around 2010 and we founded Khawa Technology together in 2016.
+François Koessler has been a web developer since 2012, first as a freelancer and then with Khawa Technology, and he is an INSA Lyon engineer. Antoine Henry is also an INSA Lyon engineer, in computer science. We have been friends since 2010 and we founded Khawa Technology together in 2016.
 
 [The team](/en/team)
 
@@ -221,11 +221,11 @@ Yes, AI agents write the code and we keep the technical decisions: we set the ar
 
 ### What happens if one of you is unavailable?
 
-Each project is followed by one of us, and the other knows it well enough to take over. Cover during our vacations is part of what we set together in the contract.
+Your project is handled by François or Antoine, and we both know it well enough to cover for each other. Cover during our vacations is part of what we set together in the contract.
 
 ### Where are you based, and do you work remotely?
 
-Our head office is in Souffelweyersheim, near Strasbourg, and Antoine works from La Rochelle, so we are on Central European Time. We work remotely with our clients, in France and abroad, in French or in English.
+We are based in Strasbourg, and Antoine works from La Rochelle, so we are on Central European Time. We work remotely with our clients, in France and abroad, in French or in English.
 
 ## A free first call
 

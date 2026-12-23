@@ -16,7 +16,7 @@ role: lead technique de l'application
 
 En 2025 nous avons mené deux migrations pour Babasport : celle de son hébergement a réduit le coût d'hébergement de 72 %, soit près de 8 000 € par an, et celle de ses paiements a réduit les frais de paiement d'environ 10 %.
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Nous avons assuré de 2020 à 2026 le lead technique de Babasport, marketplace parisienne de réservation d'activités sportives et de loisirs, qui encaissait pour le compte de ses prestataires et leur reversait leur part.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous avons assuré de 2020 à 2026 le lead technique de Babasport, marketplace parisienne de réservation d'activités sportives et de loisirs, qui encaissait pour le compte de ses prestataires et leur reversait leur part.
 
 > Composant : `case-hero`.
 

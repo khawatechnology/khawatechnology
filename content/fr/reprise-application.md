@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # Nous reprenons en main l'application que plus personne n'ose toucher
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Nous reprenons des applications web anciennes que leur équipe n'ose plus faire évoluer : nous commençons par un audit, puis nous les stabilisons et nous les faisons monter de version sans les réécrire. Nous avons repris en 2019 la plateforme e-commerce d'OR DU MONDE, une application de 2013 bloquée sur Rails 3 qui tourne aujourd'hui sous Rails 8.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous reprenons des applications web anciennes que leur équipe n'ose plus faire évoluer : nous commençons par un audit, puis nous les stabilisons et nous les faisons monter de version sans les réécrire. Nous avons repris en 2019 la plateforme e-commerce d'OR DU MONDE, une application de 2013 bloquée sur Rails 3 qui tourne aujourd'hui sous Rails 8.
 
 Vous retrouvez une application que vous pouvez faire évoluer, sans avoir à la réécrire. Nous pouvons faire le même travail sur une application plus récente écrite avec l'IA, qu'il faut stabiliser avant d'aller plus loin.
 

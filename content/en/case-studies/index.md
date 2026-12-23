@@ -11,7 +11,7 @@ schema: [CollectionPage]
 
 # Our e-commerce and SaaS work and what it changed for our clients
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. This page brings together what our work changed for our clients, then our eleven case studies: for Babasport the change of hosting we carried out in 2025 cut its hosting cost by 72%, and at OR DU MONDE the add-to-cart errors customers and sales staff ran into went from 2% to zero.
+Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. This page brings together what our work changed for our clients, then our eleven case studies: for Babasport the change of hosting we carried out in 2025 cut its hosting cost by 72%, and at OR DU MONDE the add-to-cart errors customers and sales staff ran into went from 2% to zero.
 
 Each figure is given with its client, its date and what we did to get it. Those that measure a client's growth are shown separately, because that growth is first of all the client's own.
 

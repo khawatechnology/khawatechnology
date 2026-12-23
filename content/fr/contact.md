@@ -11,7 +11,7 @@ schema: [ContactPage, BreadcrumbList]
 
 # Un premier appel gratuit pour parler de votre projet web
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Si vous avez une boutique en ligne ou une application SaaS à faire évoluer ou à reprendre en main, nous serions très heureux d'en discuter avec vous lors d'un premier appel gratuit.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Si vous avez une boutique en ligne ou une application SaaS à faire évoluer ou à reprendre en main, nous serions très heureux d'en discuter avec vous lors d'un premier appel gratuit.
 
 Nous restons aux côtés de nos clients pendant des années : nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019 et Kelvin, startup de la Station F, a fait appel à nous trois fois depuis 2024.
 

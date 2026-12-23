@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # Des logiciels sur mesure pour les labels et les studios d'enregistrement
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Nous sommes aussi musiciens tous les deux et, si vous dirigez un label indépendant ou un studio d'enregistrement, nous pouvons développer les outils qui vous manquent, de la boutique en ligne à l'espace où vos clients récupèrent leurs mixes.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous sommes aussi musiciens tous les deux et, si vous dirigez un label indépendant ou un studio d'enregistrement, nous pouvons développer les outils qui vous manquent, de la boutique en ligne à l'espace où vos clients récupèrent leurs mixes.
 
 Nous pratiquons la musique et nous développons depuis des années des boutiques en ligne et des marketplaces pour d'autres métiers : pour Babasport, une marketplace de réservation d'activités sportives et de loisirs, l'application a traité 45 000 commandes payées pendant notre mission.
 

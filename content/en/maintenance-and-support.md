@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # We maintain your application and bring it back online when it goes down
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. We monitor your application, we fix what breaks and we bring it back online when it goes down. OR DU MONDE's e-commerce platform has been under our responsibility since 2019 and its online store peaks above 500,000 requests a day.
+Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We monitor your application, we fix what breaks and we bring it back online when it goes down. OR DU MONDE's e-commerce platform has been under our responsibility since 2019 and its online store peaks above 500,000 requests a day.
 
 If your business stops when your application stops, you need someone to call who already knows it. This is what technical teams call the run, or third-party application maintenance, and we take charge of it for you.
 
@@ -70,7 +70,7 @@ The base cover is working hours. The response time is discussed with you and wri
 
 ### Cover between the two of us
 
-Each project is followed by one of us, and the other knows it well enough to take over. When one of us is on vacation, the other answers you.
+Your project is handled by François or Antoine, and we both know it well enough to cover for each other. When one of us is on vacation, the other answers you.
 
 ### Nights and weekends, as an option
 
@@ -138,7 +138,7 @@ Yes, after an audit and a stabilization phase. We take over and maintain applica
 
 ### What happens during your vacations?
 
-Each project is followed by one of us, and the other knows it well enough to take over. When one of us is on vacation, the other answers you, and this cover is written into the contract.
+Your project is handled by François or Antoine, and we both know it well enough to cover for each other. When one of us is on vacation, the other answers you, and this cover is written into the contract.
 
 ### How much does maintenance cost?
 

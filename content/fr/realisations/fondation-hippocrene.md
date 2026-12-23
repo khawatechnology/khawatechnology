@@ -16,7 +16,7 @@ role: conseil, maintenance et évolution de la plateforme web
 
 De 2018 à 2022 nous avons accompagné la Fondation Hippocrène dans la maintenance et l'évolution de sa plateforme web.
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle.
 
 La Fondation Hippocrène est une fondation familiale qui soutient des projets portés par ou pour les jeunes Européens. Sa plateforme lui permettait de recevoir les candidatures au Prix Hippocrène et d'organiser les votes.
 

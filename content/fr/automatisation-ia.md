@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # Confier une tâche répétitive à l'IA, dans l'application que vous utilisez déjà
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Nous pouvons brancher l'IA sur votre application existante pour prendre en charge une tâche répétitive qui coûte du temps à vos équipes, par exemple trier les demandes de support ou rédiger des fiches produit. Nous commençons par une seule tâche et mesurons le résultat avant d'aller plus loin.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous pouvons brancher l'IA sur votre application existante pour prendre en charge une tâche répétitive qui coûte du temps à vos équipes, par exemple trier les demandes de support ou rédiger des fiches produit. Nous commençons par une seule tâche et mesurons le résultat avant d'aller plus loin.
 
 L'automatisation de processus métier ne nous est pas nouvelle : chez Direct Market, la clôture de chaque cycle de vente validait déjà les commandes et générait les documents comptables et logistiques, sans IA.
 

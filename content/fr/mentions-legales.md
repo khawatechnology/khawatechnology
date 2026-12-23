@@ -11,7 +11,7 @@ schema: [WebPage, BreadcrumbList]
 
 # Mentions légales
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Elle édite le site khawa.tech, dont cette page donne les mentions légales.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Elle édite le site khawa.tech, dont cette page donne les mentions légales.
 
 > Composant : `legal-text`, pour toute la page.
 

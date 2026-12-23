@@ -16,7 +16,7 @@ role: développement au sein de l'équipe technique
 
 Kelvin a signé de nouveaux clients grâce à un nouveau canal, le bot WhatsApp que nous avons développé en 2024 : il guidait les particuliers pour photographier et filmer leur logement et il comptait une cinquantaine de chats actifs par jour en fin de mission.
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Kelvin, startup de la Station F qui génère des plans de rénovation énergétique, a fait appel à nous trois fois depuis 2024.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Kelvin, startup de la Station F qui génère des plans de rénovation énergétique, a fait appel à nous trois fois depuis 2024.
 
 > Composant : `case-hero`.
 

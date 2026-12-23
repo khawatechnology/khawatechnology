@@ -11,7 +11,7 @@ schema: [Service, FAQPage, BreadcrumbList]
 
 # We take over the application nobody dares to touch any more
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. We take over old web applications that their team no longer dares to grow: we start with an audit, then we stabilize them and upgrade them without rewriting them. In 2019 we took over OR DU MONDE's e-commerce platform, an application from 2013 stuck on Rails 3 that now runs on Rails 8.
+Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We take over old web applications that their team no longer dares to grow: we start with an audit, then we stabilize them and upgrade them without rewriting them. In 2019 we took over OR DU MONDE's e-commerce platform, an application from 2013 stuck on Rails 3 that now runs on Rails 8.
 
 You get back an application you can grow, without having to rewrite it. We can do the same work on a more recent application written with AI, which needs to be stabilized before going further.
 

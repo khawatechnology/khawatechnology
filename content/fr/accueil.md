@@ -11,7 +11,7 @@ schema: [ProfessionalService, WebSite, FAQPage]
 
 # Nous prenons en charge la technique de votre e-commerce ou de votre SaaS
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Nous auditons, reprenons, développons et maintenons des boutiques en ligne et des applications SaaS en Ruby on Rails et TypeScript, et nous restons aux côtés de nos clients pendant des années : nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous auditons, reprenons, développons et maintenons des boutiques en ligne et des applications SaaS en Ruby on Rails et TypeScript, et nous restons aux côtés de nos clients pendant des années : nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019.
 
 Vous nous confiez la partie technique de votre projet web et vous pouvez vous concentrer sur votre activité : nous faisons évoluer votre application et nous sommes là quand elle a un problème.
 
@@ -124,7 +124,7 @@ Chez Kelvin, chaque équipe configure les aides (Éco-PTZ, MaPrimeRénov' par ge
 
 Dans une agence, votre projet passe de main en main : un chef de projet recueille le besoin, un designer dessine les écrans, des développeurs codent. À chaque relais de l'information se perd et tout cela a un coût.
 
-Avec nous, vous échangez directement avec la personne qui développe, du besoin à la mise en production : specs, design, développement, tests, documentation et déploiement. Chaque projet est suivi par l'un de nous deux et l'autre le connaît assez pour prendre le relais.
+Avec nous, vous échangez directement avec la personne qui développe, du besoin à la mise en production : specs, design, développement, tests, documentation et déploiement. Votre projet est suivi par François ou Antoine, et nous le connaissons tous les deux assez bien pour nous relayer.
 
 À deux ce n'était pas tenable tant qu'il fallait écrire chaque ligne nous-mêmes. Désormais des agents IA écrivent le code et nous restons maîtres des décisions techniques : nous fixons l'architecture, relisons chaque ligne de code et mettons en place des tests automatisés.
 
@@ -191,7 +191,7 @@ Arnaud Lecus, Visorando
 
 ## L'équipe
 
-François Koessler développe pour le web depuis 2012, d'abord en indépendant puis avec Khawa Technology, et il est ingénieur INSA Lyon. Antoine Henry est lui aussi ingénieur INSA Lyon, en informatique. Nous nous connaissons depuis 2010 environ et nous avons créé Khawa Technology ensemble en 2016.
+François Koessler développe pour le web depuis 2012, d'abord en indépendant puis avec Khawa Technology, et il est ingénieur INSA Lyon. Antoine Henry est lui aussi ingénieur INSA Lyon, en informatique. Nous sommes amis depuis 2010 et nous avons créé Khawa Technology ensemble en 2016.
 
 [L'équipe](/equipe)
 
@@ -219,11 +219,11 @@ Oui, des agents IA écrivent le code et nous gardons les décisions techniques :
 
 ### Que se passe-t-il si l'un de vous deux est indisponible ?
 
-Chaque projet est suivi par l'un de nous deux et l'autre le connaît assez pour prendre le relais. Le relais pendant nos congés fait partie de ce que nous fixons ensemble dans le contrat.
+Votre projet est suivi par François ou Antoine, et nous le connaissons tous les deux assez bien pour nous relayer. Le relais pendant nos congés fait partie de ce que nous fixons ensemble dans le contrat.
 
 ### Où êtes-vous basés ?
 
-Notre siège est à Souffelweyersheim, près de Strasbourg, et Antoine travaille depuis La Rochelle. Nous travaillons à distance avec nos clients, partout en France et à l'étranger.
+Nous sommes basés à Strasbourg, et Antoine travaille depuis La Rochelle. Nous travaillons à distance avec nos clients, partout en France et à l'étranger.
 
 ## Un premier appel gratuit
 

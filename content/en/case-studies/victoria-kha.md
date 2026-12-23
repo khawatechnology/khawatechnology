@@ -16,7 +16,7 @@ role: technical leads of the store
 
 Victoria Kha, an online fashion store, moved to Shopify with modules custom-built for it.
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. We were the technical leads of this store from 2016 to 2019.
+Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We were the technical leads of this store from 2016 to 2019.
 
 > Composant : `case-hero`.
 

@@ -2,16 +2,16 @@
 slug_fr: /equipe
 slug_en: /en/team
 title: The Khawa Technology team · Strasbourg and La Rochelle
-description: François Koessler and Antoine Henry founded Khawa Technology in 2016 and follow your web project, one near Strasbourg and the other in La Rochelle.
+description: François Koessler and Antoine Henry founded Khawa Technology in 2016 and follow your web project, one in Strasbourg and the other in La Rochelle.
 requete_principale: web development agency Strasbourg
 requetes_secondaires: [Ruby on Rails developer Strasbourg, Khawa Technology team, web developer La Rochelle]
-h1: The team that follows your web project, near Strasbourg and in La Rochelle
+h1: The team that follows your web project, in Strasbourg and in La Rochelle
 schema: [AboutPage, Person, BreadcrumbList]
 ---
 
-# The team that follows your web project, near Strasbourg and in La Rochelle
+# The team that follows your web project, in Strasbourg and in La Rochelle
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. We are two developers and we stay with our clients for years: we have been the technical leads of OR DU MONDE's e-commerce platform since 2019 and Kelvin, a Station F startup, has called on us three times since 2024.
+Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France. We are two developers and we stay with our clients for years: we have been the technical leads of OR DU MONDE's e-commerce platform since 2019 and Kelvin, a Station F startup, has called on us three times since 2024.
 
 [Book a free first call](/en/contact)
 
@@ -21,7 +21,7 @@ Khawa Technology is a web development company founded in 2016 by François Koess
 
 ### François Koessler
 
-Co-founder and lead developer · Souffelweyersheim, near Strasbourg
+Co-founder and lead developer · Strasbourg
 
 François has been a web developer since 2012, first as a freelancer and then with Khawa Technology, and he is an INSA Lyon engineer, specialized in telecommunications. He started with online stores and a custom ERP for SMEs and online retailers, and today he helps startups, SMEs and e-commerce sites design and grow their Ruby on Rails and TypeScript applications, often over the long term.
 
@@ -39,7 +39,7 @@ He is also a drummer and guitarist, and he plays in a big band.
 
 ## How the two of us work
 
-With us, you talk directly to the person who writes the code, from requirements to production: specs, design, development, tests, documentation and deployment. Each project is followed by one of us, and the other knows it well enough to take over.
+With us, you talk directly to the person who writes the code, from requirements to production: specs, design, development, tests, documentation and deployment. Your project is handled by François or Antoine, and we both know it well enough to cover for each other.
 
 Since 2016 every project gets code review by a second developer and automated tests, and the client has access to the git repository. Now AI agents write the code and we stay in charge of technical decisions: we set the architecture, review every line of code and put automated tests in place.
 
@@ -66,8 +66,7 @@ We are both musicians, which leads us to offer our services to [record labels an
 | Legal form | SARL (a French limited liability company) |
 | Founded | September 1, 2016 |
 | Founders | François Koessler and Antoine Henry |
-| Head office | Souffelweyersheim, near Strasbourg |
-| Locations | Souffelweyersheim and La Rochelle |
+| Locations | Strasbourg and La Rochelle |
 | Label | [Activateur France Num](https://www.francenum.gouv.fr/activateurs/khawa-technology) |
 
 [Legal notice](/en/legal-notice)
@@ -76,7 +75,7 @@ We are both musicians, which leads us to offer our services to [record labels an
 
 ## Where the name Khawa comes from
 
-The name comes from Khawa Karpo, a sacred peak in the Meili range in China: that's where the idea of starting a company together was born in 2012. We have known each other since around 2010 and we founded Khawa Technology together in 2016: we are its co-managing directors and equal partners.
+The name comes from Khawa Karpo, a sacred peak in the Meili range in China: that's where the idea of starting a company together was born in 2012. We have been friends since 2010 and we founded Khawa Technology together in 2016: we are its co-managing directors and equal partners.
 
 > Composant : `prose-section`.
 

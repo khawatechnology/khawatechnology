@@ -11,7 +11,7 @@ schema: [CollectionPage, BreadcrumbList]
 
 # Le labo, ce que nous construisons pour nous-mêmes et ce que nous y apprenons
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Comme beaucoup d'autres confrères développeurs, nous testons d'abord sur nos propres projets les façons de travailler avec les agents IA. Cette page présente ces projets, ce qu'ils nous ont appris et où ils en sont.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Comme beaucoup d'autres confrères développeurs, nous testons d'abord sur nos propres projets les façons de travailler avec les agents IA. Cette page présente ces projets, ce qu'ils nous ont appris et où ils en sont.
 
 Ce que nous apprenons ici sert ensuite à nos clients : la revue de code automatique, la documentation tenue à jour et les agents en parallèle viennent de ces projets, et nous pouvons les mettre en place dans votre équipe.
 

@@ -16,7 +16,7 @@ role: building the site
 
 From 2023 to 2025 we built the site of Domaine Chapelle, a winegrowing estate in Santenay, Burgundy: a showcase site in three languages, French, English and Chinese, with content managed in an editing tool.
 
-Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France.
+Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Strasbourg and in La Rochelle, France.
 
 The site went live in 2024 and it is still in service today.
 

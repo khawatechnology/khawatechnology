@@ -16,7 +16,7 @@ role: responsables techniques de la boutique
 
 Victoria Kha, boutique de mode en ligne, est passée sur Shopify avec des modules développés sur mesure pour elle.
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Nous avons été responsables techniques de cette boutique de 2016 à 2019.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous avons été responsables techniques de cette boutique de 2016 à 2019.
 
 > Composant : `case-hero`.
 

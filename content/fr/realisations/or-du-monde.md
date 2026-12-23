@@ -16,7 +16,7 @@ role: responsables techniques de la plateforme e-commerce
 
 Chez OR DU MONDE, les erreurs que rencontraient les clients et les vendeurs à l'ajout au panier sont passées de 2 % à zéro, et l'application de 2013 qui gère la vente en ligne, la production, les stocks et la comptabilité de cette joaillerie parisienne a franchi cinq versions majeures sans réécriture.
 
-Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Souffelweyersheim près de Strasbourg et à La Rochelle. Nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019.
+Khawa Technology est une société de développement web fondée en 2016 par François Koessler et Antoine Henry, basée à Strasbourg et à La Rochelle. Nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE depuis 2019.
 
 > Composant : `case-hero`.
 
