@@ -1,2 +1,0 @@
-# Redirect default Netlify subdomain to primary domain
-https://khawatechnology.netlify.com/* https://khawa.tech/:splat 301!

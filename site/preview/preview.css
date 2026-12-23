@@ -1,0 +1,197 @@
+:root {
+  --flag: #fff1a8;
+  --mono: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+
+.bar {
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.bar__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  padding-block: 0.45rem;
+}
+
+.bar code {
+  font: inherit;
+  color: var(--mist);
+}
+
+.bar__ph {
+  padding: 0.05rem 0.45rem;
+  background: var(--flag);
+  color: var(--night);
+  border-radius: 3px;
+}
+
+.bar__ph[data-count="0"] {
+  background: var(--mist);
+}
+
+.bar__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin-left: auto;
+}
+
+.bar a {
+  color: var(--paper);
+}
+
+.bar :focus-visible {
+  outline-color: var(--teal);
+}
+
+mark.ph {
+  padding: 0.05em 0.3em;
+  background: var(--flag);
+  color: var(--night);
+  outline: 1px dashed #8a6d00;
+  border-radius: 2px;
+  font-weight: 400;
+}
+
+.rv main {
+  padding-block: 2.5rem 4rem;
+}
+
+.rv h1 {
+  font-size: 2rem;
+}
+
+.rv h2 {
+  margin-top: 2.5rem;
+  font-size: 1.4rem;
+}
+
+.rv main > p {
+  max-width: var(--measure);
+  margin-top: 1rem;
+}
+
+.rv__table {
+  width: 100%;
+  margin-top: 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.rv__table th,
+.rv__table td {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.rv__table th {
+  background: var(--snow);
+}
+
+.rv__table p {
+  margin-top: 0.35rem;
+}
+
+.rv__slug,
+.rv__title {
+  font-weight: 700;
+}
+
+.rv__table small {
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.cat {
+  padding-block: 0.6rem;
+  background: var(--night);
+  color: var(--mist);
+  border-bottom: 3px solid var(--teal);
+  font-size: 0.9rem;
+}
+
+.cat code {
+  margin-right: 0.4rem;
+  color: var(--paper);
+  font-size: 1rem;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1.25rem 0.75rem;
+  max-width: none !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.swatches li {
+  margin: 0 !important;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.swatches i {
+  display: block;
+  height: 4rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--line);
+}
+
+.swatches code {
+  margin-left: 0.5rem;
+}
+
+.swatches span {
+  display: block;
+  color: var(--soft);
+}
+
+.section .links:has(> .btn--small) {
+  align-items: center;
+}
+
+.scale {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.scale dt {
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+
+.scale dd {
+  margin: 0;
+}
+
+.scale h1 {
+  font-size: var(--page-title-size);
+}
+
+.scale h3 {
+  font-size: var(--card-title-size);
+}
+
+.scale .lead {
+  font-size: var(--lead-size);
+}
+
+div:has(> .logo-top) + p {
+  margin-top: 0.75rem;
+}
+
+.form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
