@@ -38,6 +38,9 @@ class Ecommerce(unittest.TestCase):
         self.assertEqual(build.inline("[E-commerce](/e-commerce)", "fr"),
                          '<a href="/e-commerce"><span class="nb">E-commerce</span></a>')
 
+    def test_related_words_never_break(self):
+        self.assertIn('<span class="nb">e-commerçants</span>', build.inline("des e-commerçants", "fr"))
+
     def test_leaves_longer_words_alone(self):
         self.assertEqual(build.keep_together("pré-e-commerce, e-commerce-plus"), "pré-e-commerce, e-commerce-plus")
 
@@ -47,6 +50,12 @@ class Labels(unittest.TestCase):
         for lang, label in (("fr", "Fil d&#x27;Ariane"), ("en", "Breadcrumb")):
             src = build.CONTENT / lang / "saas.md"
             self.assertIn(f'aria-label="{label}"', build.crumb_html(build.load(src, lang)))
+
+    def test_menu_comes_right_after_its_button(self):
+        page = build.load(build.CONTENT / "fr" / "saas.md", "fr")
+        header = build.nav_html(page, page)
+        self.assertLess(header.index('class="burger"'), header.index('id="nav"'))
+        self.assertLess(header.index('id="nav"'), header.index('class="btn'))
 
     def test_footer_follows_the_language(self):
         for lang, label in (("fr", "Pied de page"), ("en", "Footer")):

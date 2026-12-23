@@ -282,6 +282,14 @@ p {
   margin-bottom: 0.5rem;
 }
 
+.header__in > .btn {
+  order: 1;
+}
+
+.header__in > .burger {
+  order: 2;
+}
+
 .header .btn {
   white-space: nowrap;
 }
@@ -372,6 +380,7 @@ p {
 
 @media (max-width: 61.99rem) {
   .header--open {
+    max-height: 100vh;
     max-height: 100dvh;
     overflow-y: auto;
     overscroll-behavior: contain;

@@ -128,7 +128,7 @@ def typo_fr(text):
 
 
 def keep_together(markup):
-    return re.sub(r"(?<![\w/-])([Ee]-commerce)(?![\w-])(?![^<]*>)", r'<span class="nb">\1</span>', markup)
+    return re.sub(r"(?<![\w/-])([Ee]-commer\w+)(?![\w-])(?![^<]*>)", r'<span class="nb">\1</span>', markup)
 
 
 def inline(text, lang):
@@ -482,9 +482,9 @@ def nav_html(page, other):
     switch = (f'<a class="lang" href="{other["slug"]}" hreflang="{ui["other"][1]}" lang="{ui["other"][1]}">'
               f'{ui["other"][0]}</a>')
     return (f'<header class="header"><div class="wrap header__in"><a class="brand" href="{home}">{brand_svg("logo")}</a>'
+            f'<button class="burger" type="button" aria-expanded="false" aria-controls="nav">{ui["menu"]}</button>'
             f'<nav id="nav" class="nav" aria-label="{ui["menu"]}">{groups}{links}{switch}</nav>'
             f'<a class="btn btn--primary btn--small" href="{ui["cta"][1]}">{ui["cta"][0]}</a>'
-            f'<button class="burger" type="button" aria-expanded="false" aria-controls="nav">{ui["menu"]}</button>'
             f'</div></header>')
 
 
