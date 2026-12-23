@@ -618,6 +618,9 @@ def page_html(page, other, before, after):
 <link rel="alternate" hreflang="x-default" href="{ORIGIN}{fm["slug_fr"]}">
 {social_html(page)}
 <link rel="icon" href="/favicon.png">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 {style}{structured_data(page)}
 </head>

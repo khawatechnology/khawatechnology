@@ -1,6 +1,11 @@
+:root {
+  --flag: #fff1a8;
+  --mono: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+
 .bar {
-  background: var(--ink);
-  color: #fff;
+  background: var(--night);
+  color: var(--paper);
   font-family: var(--mono);
   font-size: 0.75rem;
   line-height: 1.4;
@@ -16,18 +21,18 @@
 
 .bar code {
   font: inherit;
-  color: var(--teal-soft);
+  color: var(--mist);
 }
 
 .bar__ph {
   padding: 0.05rem 0.45rem;
   background: var(--flag);
-  color: var(--ink);
+  color: var(--night);
   border-radius: 3px;
 }
 
 .bar__ph[data-count="0"] {
-  background: var(--teal-soft);
+  background: var(--mist);
 }
 
 .bar__links {
@@ -39,7 +44,7 @@
 }
 
 .bar a {
-  color: #fff;
+  color: var(--paper);
 }
 
 .bar :focus-visible {
@@ -49,7 +54,7 @@
 mark.ph {
   padding: 0.05em 0.3em;
   background: var(--flag);
-  color: var(--ink);
+  color: var(--night);
   outline: 1px dashed #8a6d00;
   border-radius: 2px;
   font-weight: 400;
@@ -89,7 +94,7 @@ mark.ph {
 }
 
 .rv__table th {
-  background: var(--teal-wash);
+  background: var(--snow);
 }
 
 .rv__table p {
@@ -102,6 +107,6 @@ mark.ph {
 }
 
 .rv__table small {
-  color: var(--muted);
+  color: var(--soft);
   font-weight: 400;
 }
