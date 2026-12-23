@@ -51,5 +51,30 @@ class Labels(unittest.TestCase):
             self.assertIn(f'<nav aria-label="{label}">', build.page_html(page, page, None, None))
 
 
+class Brand(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        def load(lang, name):
+            return build.main_html(build.load(build.CONTENT / lang / name, lang))
+
+        cls.homes, cls.inner = [load("fr", "accueil.md"), load("en", "home.md")], load("fr", "saas.md")
+
+    def test_mountain_opens_and_closes_the_home_page_only(self):
+        for home in self.homes:
+            self.assertEqual([home.count(c) for c in ('class="ridge"', 'class="sun"', 'class="refl"')], [1, 1, 1])
+            self.assertLess(home.index('class="ridge"'), home.index('class="refl"'))
+        for name in ("ridge", "sun", "refl"):
+            self.assertNotIn(f'class="{name}"', self.inner)
+
+    def test_header_logo_has_a_name_and_no_gold_summit(self):
+        logo = build.brand_svg("logo")
+        self.assertIn('aria-label="Khawa Technology"', logo)
+        self.assertNotIn('class="sun"', logo)
+
+    def test_large_halves_are_decorative(self):
+        for name in ("summit", "reflection"):
+            self.assertIn('aria-hidden="true"', build.brand_svg(name))
+
+
 if __name__ == "__main__":
     unittest.main()

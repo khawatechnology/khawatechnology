@@ -25,6 +25,7 @@ DIST = SITE / "dist"
 PUBLIC = REPO / "public"
 STATIC = SITE / "static"
 PREVIEW = SITE / "preview"
+BRAND = SITE / "brand"
 REDIRECTS = SITE / "_redirects"
 IMAGES = REPO / "images"
 FAVICON = REPO / "assets" / "icon" / "favicon-32x32.png"
@@ -109,6 +110,14 @@ def image(rel):
         return "/assets/img/" + rel
     missing_images.add(rel)
     return None
+
+
+def brand_svg(name):
+    return (BRAND / f"{name}.svg").read_text().strip()
+
+
+def is_home(page):
+    return page["slug"] in ("/", "/en/")
 
 
 def typo_fr(text):
@@ -373,12 +382,13 @@ def form_html(lang):
         + f'<button class="btn btn--primary" type="submit">{labels["send"]}</button></form>')
 
 
-def section_html(section, lang):
+def section_html(section, lang, home=False):
     comps = components(section["blocks"])
     names = " + ".join(dict.fromkeys(comps)) or "prose-section"
     title = f'<h2>{inline(section["title"], lang)}</h2>'
     if "cta-banner" in comps:
-        return (f'<section class="section section--cta"{component(names)}><div class="wrap">{title}'
+        half, cls = (brand_svg("reflection"), " section--home") if home else ("", "")
+        return (f'<section class="section section--cta{cls}"{component(names)}>{half}<div class="wrap">{title}'
                 f'{blocks_html(section["blocks"], lang, style="button")}</div></section>')
     intro, cards, trailing = split_cards(section["blocks"])
     texts = [k for k, b in enumerate(intro) if b["t"] == "p" and not is_links(b)]
@@ -420,7 +430,7 @@ def section_html(section, lang):
     cls = "section"
     if comps == ["callout"]:
         cls += " section--callout"
-    if "testimonial-list" in comps:
+    if {"testimonial-list", "door-grid", "use-case-grid"} & set(comps):
         cls += " section--tint"
     return f'<section class="{cls}"{component(names)}><div class="wrap">{title}{body}</div></section>'
 
@@ -452,9 +462,9 @@ def hero_html(page):
         if rows:
             parts.insert(1, '<dl class="hero__facts">' + "".join(
                 f"<div><dt>{k}</dt><dd>{inline(v[0].upper() + v[1:], lang)}</dd></div>" for k, v in rows) + "</dl>")
-    cls = "hero hero--home" if page["slug"] in ("/", "/en/") else "hero"
+    cls, half = ("hero hero--home", brand_svg("summit")) if is_home(page) else ("hero", "")
     return (f'<section class="{cls}"{component(" + ".join(dict.fromkeys(comps)) or "hero")}>'
-            f'<div class="wrap"><div class="hero__in">{logo}{"".join(parts)}</div></div></section>{extra}')
+            f'{half}<div class="wrap"><div class="hero__in">{logo}{"".join(parts)}</div></div></section>{extra}')
 
 
 def nav_html(page, other):
@@ -469,11 +479,9 @@ def nav_html(page, other):
         f'<details class="menu"><summary>{html.escape(name, quote=False)}</summary><div class="menu__panel">'
         + "".join(link(l, u) for l, u in items) + "</div></details>" for name, items in ui["groups"])
     links = "".join(link(l, u) for l, u in ui["links"])
-    logo = image("logo/Khawa_logo_master_colorful_cropped_300x400.png")
-    brand = f'<img src="{logo}" alt="Khawa Technology" width="80" height="60">' if logo else "Khawa Technology"
     switch = (f'<a class="lang" href="{other["slug"]}" hreflang="{ui["other"][1]}" lang="{ui["other"][1]}">'
               f'{ui["other"][0]}</a>')
-    return (f'<header class="header"><div class="wrap header__in"><a class="brand" href="{home}">{brand}</a>'
+    return (f'<header class="header"><div class="wrap header__in"><a class="brand" href="{home}">{brand_svg("logo")}</a>'
             f'<nav id="nav" class="nav" aria-label="{ui["menu"]}">{groups}{links}{switch}</nav>'
             f'<a class="btn btn--primary btn--small" href="{ui["cta"][1]}">{ui["cta"][0]}</a>'
             f'<button class="burger" type="button" aria-expanded="false" aria-controls="nav">{ui["menu"]}</button>'
@@ -581,13 +589,11 @@ def social_html(page):
 
 
 def main_html(page):
-    return hero_html(page) + "".join(section_html(s, page["lang"]) for s in page["sections"])
+    return hero_html(page) + "".join(section_html(s, page["lang"], is_home(page)) for s in page["sections"])
 
 
 def page_html(page, other, before, after):
     lang, fm, ui = page["lang"], page["fm"], UI[page["lang"]]
-    white = image("logo/Khawa_logo_white_92x92.png")
-    foot_brand = f'<img src="{white}" alt="Khawa Technology" width="72" height="72">' if white else "Khawa Technology"
     foot_links = "".join(f'<a href="{u}">{html.escape(l, quote=False)}</a>' for l, u in ui["footer"])
     count = len(page["placeholders"])
     step = "".join(f'<a href="{p["slug"]}" rel="{rel}">{label}</a>'
@@ -621,8 +627,7 @@ def page_html(page, other, before, after):
 {nav_html(page, other)}
 {crumb_html(page)}
 <main id="main">{main_html(page)}</main>
-<footer class="footer"><div class="wrap footer__in"><div class="footer__id">{foot_brand}
-<p>{keep_together(html.escape(ui["identity"], quote=False))}</p></div>
+<footer class="footer"><div class="wrap footer__in"><p class="footer__id">{keep_together(html.escape(ui["identity"], quote=False))}</p>
 <nav aria-label="{ui["foot"]}">{foot_links}</nav></div></footer>
 <script src="/assets/site.js"></script>
 </body>
@@ -805,7 +810,7 @@ def build():
 
 
 def sources_mtime():
-    files = [Path(__file__), REDIRECTS, CONTENT / "llms.txt", *STATIC.rglob("*"), *PREVIEW.rglob("*"),
+    files = [Path(__file__), REDIRECTS, CONTENT / "llms.txt", *BRAND.iterdir(), *STATIC.rglob("*"), *PREVIEW.rglob("*"),
              *(CONTENT / "fr").rglob("*.md"), *(CONTENT / "en").rglob("*.md")]
     return max(f.stat().st_mtime for f in files)
 
