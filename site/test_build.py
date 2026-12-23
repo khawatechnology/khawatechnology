@@ -111,6 +111,17 @@ class Labels(unittest.TestCase):
             page = build.load(build.CONTENT / lang / "saas.md", lang)
             self.assertIn(f'<nav aria-label="{label}">', build.page_html(page, page, None, None))
 
+    def test_case_links_name_their_client(self):
+        for lang, name, label in (("fr", "accueil.md", "L&#x27;étude de cas\u00a0: OR DU MONDE"),
+                                  ("en", "home.md", "The case study: OR DU MONDE")):
+            home = build.main_html(build.load(build.CONTENT / lang / name, lang))
+            self.assertIn(f'aria-label="{label}"', home)
+            self.assertEqual(home.count("aria-label="), 3)
+
+    def test_technology_lists_are_announced_as_lists(self):
+        page = build.load(build.CONTENT / "fr" / "realisations" / "or-du-monde.md", "fr")
+        self.assertIn('<ul class="tags" role="list">', build.main_html(page))
+
 
 class Brand(unittest.TestCase):
     @classmethod
@@ -258,6 +269,13 @@ class Output(unittest.TestCase):
         rules = self.content / "_redirects"
         rules.write_text("/en/*  /en/404.html  404\n/old  /nowhere.html  301\n")
         self.assertEqual(self.build(True, REDIRECTS=rules), ["_redirects · redirection sans page : /nowhere.html"])
+
+    def test_every_icon_of_the_head_is_written(self):
+        self.build(True)
+        icons = re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]* href="/([^"]+)"', (self.out / "index.html").read_text())
+        self.assertEqual(len(icons), 4)
+        for icon in icons:
+            self.assertTrue((self.out / icon).exists(), icon)
 
 
 if __name__ == "__main__":

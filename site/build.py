@@ -28,7 +28,8 @@ PREVIEW = SITE / "preview"
 BRAND = SITE / "brand"
 REDIRECTS = SITE / "_redirects"
 IMAGES = REPO / "images"
-FAVICON = REPO / "assets" / "icon" / "favicon-32x32.png"
+ICONS = {"favicon.png": "favicon-32x32.png", "favicon-196.png": "favicon-196x196.png",
+         "apple-touch-icon.png": "apple-touch-icon-180x180.png"}
 CONTENT = REPO / "content"
 FINAL = False
 ORIGIN = "https://khawa.tech"
@@ -268,11 +269,15 @@ def split_cards(blocks):
     return intro, cards, trailing
 
 
-def links_html(text, lang, style):
+def links_html(text, lang, style, about=None):
     parts = []
     for label, url in LINK.findall(text):
         cls = "btn btn--primary" if style == "button" and url.endswith("/contact") else "textlink"
-        parts.append(f'<a class="{cls}" href="{url}">{inline(label, lang)}</a>')
+        name = ""
+        if about:
+            full = typo_fr(f"{label} : {about}") if lang == "fr" else f"{label}: {about}"
+            name = f' aria-label="{html.escape(full)}"'
+        parts.append(f'<a class="{cls}"{name} href="{url}">{inline(label, lang)}</a>')
     return '<p class="links">' + " ".join(parts) + "</p>"
 
 
@@ -302,7 +307,7 @@ def quote_html(block):
     return f'<figure class="testimonial"><blockquote>{lines}</blockquote>{caption}</figure>'
 
 
-def blocks_html(blocks, lang, style="text", tags=False, callout=False):
+def blocks_html(blocks, lang, style="text", tags=False, callout=False, about=None):
     out, quotes = [], []
 
     def flush():
@@ -319,7 +324,7 @@ def blocks_html(blocks, lang, style="text", tags=False, callout=False):
         if kind == "p":
             status = re.match(r"((?:Statut|Status) ?: ?)(\[[^\]]*\]|[^,.]+)(.*)", block["text"])
             if is_links(block):
-                out.append(links_html(block["text"], lang, style))
+                out.append(links_html(block["text"], lang, style, about))
             elif status:
                 out.append(f'<p class="status">{inline(status.group(1), lang)}<span class="badge">'
                            f'{inline(status.group(2), lang)}</span>{inline(status.group(3), lang)}</p>')
@@ -328,7 +333,7 @@ def blocks_html(blocks, lang, style="text", tags=False, callout=False):
             else:
                 out.append(f'<p>{inline(block["text"], lang)}</p>')
         elif kind == "list":
-            cls = ' class="tags"' if tags else ""
+            cls = ' class="tags" role="list"' if tags else ""
             out.append(f"<ul{cls}>" + "".join(f"<li>{inline(i, lang)}</li>" for i in block["items"]) + "</ul>")
         elif kind == "table":
             if block["head"][0] == "Repère":
@@ -345,7 +350,8 @@ def blocks_html(blocks, lang, style="text", tags=False, callout=False):
 
 def card_html(card, lang, comps):
     title, blocks, media, role = card["title"], list(card["blocks"]), "", ""
-    if "case-card" in comps or "case-grid" in comps:
+    case = "case-card" in comps or "case-grid" in comps
+    if case:
         logo = image(LOGOS[title]) if title in LOGOS else None
         if logo:
             media = f'<div class="card__logo"><img src="{logo}" alt="" loading="lazy"></div>'
@@ -356,7 +362,7 @@ def card_html(card, lang, comps):
         if blocks and blocks[0]["t"] == "p" and " · " in blocks[0]["text"] and len(blocks[0]["text"]) < 110:
             role = f'<p class="card__role">{inline(blocks.pop(0)["text"], lang)}</p>'
     hook = ""
-    if "case-card" in comps or "case-grid" in comps:
+    if case:
         first = blocks[0] if blocks and blocks[0]["t"] == "p" and not is_links(blocks[0]) else None
         cut = re.match(r"(.+?[.!?])\s+(?=[A-ZÀ-ÖØ-Þ])", first["text"]) if first else None
         if first and (cut is None or cut.group(1).count("[") == cut.group(1).count("]")):
@@ -365,7 +371,7 @@ def card_html(card, lang, comps):
             hook = f'<p><strong class="hook">{inline(head, lang)}</strong> {inline(tail, lang)}</p>'
             blocks = blocks[1:]
     return (f'<article class="card">{media}<h3>{inline(title, lang)}</h3>{role}{hook}'
-            f'{blocks_html(blocks, lang)}</article>')
+            f'{blocks_html(blocks, lang, about=plain(title) if case else None)}</article>')
 
 
 # The mountains drawn at each step, by stroke of summit.svg and reflection.svg: summit, right, middle, foot of the middle, left.
@@ -648,7 +654,10 @@ def page_html(page, other, before, after, main=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {robots}<title>{html.escape(fm["title"], quote=False)}</title>
 <meta name="description" content="{html.escape(fm["description"])}">
-{address}<link rel="icon" href="/favicon.png">
+{address}<link rel="icon" href="/favicon.png" sizes="32x32">
+<link rel="icon" href="/favicon-196.png" sizes="196x196">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
@@ -950,8 +959,8 @@ def build():
         shutil.copy(IMAGES / rel, target)
     shutil.copy(CONTENT / "llms.txt", out / "llms.txt")
     shutil.copy(REDIRECTS, out / REDIRECTS.name)
-    if FAVICON.exists():
-        shutil.copy(FAVICON, out / "favicon.png")
+    for name, source in ICONS.items():
+        shutil.copy(REPO / "assets" / "icon" / source, out / name)
     return count, problems
 
 
