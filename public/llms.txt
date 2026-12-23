@@ -1,0 +1,45 @@
+# Khawa Technology
+
+> Khawa Technology is a web development company founded in 2016 by François Koessler and Antoine Henry, based in Souffelweyersheim near Strasbourg and in La Rochelle, France. We audit, take over, build and maintain online stores and SaaS applications in Ruby on Rails and TypeScript (Next.js, React), and we stay with our clients for years.
+
+The site is in French at https://khawa.tech/ and in English under https://khawa.tech/en/.
+
+## Who we work for
+
+- Owners and managers of online stores and marketplaces: [E-commerce](https://khawa.tech/en/e-commerce)
+- CEOs and CTOs of SaaS companies, and founders with an idea and no technical co-founder: [SaaS](https://khawa.tech/en/saas)
+
+## What we take charge of
+
+- [Application takeover](https://khawa.tech/en/application-takeover): old applications nobody dares to touch any more. We can do the same work on a more recent application written with AI tools that needs to be stabilized. Ruby on Rails and JavaScript or TypeScript (Next.js, React) only.
+- Development: new features, marketplaces, partner APIs, first versions of a product, from spec to production, in Ruby on Rails and TypeScript. We can also build in Rust a service that has to be very fast or use little memory.
+- [Maintenance and support](https://khawa.tech/en/maintenance-and-support): we monitor the application, fix what breaks and bring it back online when it goes down. What we take charge of and the response time are set in the contract; on-call cover on nights and weekends can be added. Hosting accounts and the code repository stay in the client's name.
+- [Agentic workflows](https://khawa.tech/en/agentic-workflows): setting up AI agents, automatic code review and up-to-date documentation in a client's development team.
+- [AI automation](https://khawa.tech/en/ai-automation): plugging AI into an existing application to take over one repetitive task, measured before going further.
+
+## How an engagement runs
+
+1. A free first call of 15 to 30 minutes, booked on Calendly.
+2. An audit of the application, or a scoping phase when starting from an idea: a short first contract at a fixed price. The audit and the scoping phase each take one day. The audit covers the current state of the application and the detection of technical debt, and gives a list of recommendations and first actions to carry out, depending on the client's goals.
+3. The client decides what comes next.
+4. The work, at a fixed price. No prices are displayed because every project and every client is different.
+
+Once the code is delivered and the work is paid for, ownership of the code is transferred to the client.
+
+AI agents write the code and we stay in charge of technical decisions: we set the architecture, review every line of code and put automated tests in place. On a client's project, AI is only used with the client's consent, training on the data is turned off and no confidential information is sent.
+
+Details: [How we work](https://khawa.tech/en/how-we-work)
+
+## Results for our clients
+
+- OR DU MONDE (Paris jeweler, technical leads of its e-commerce platform since 2019): add-to-cart errors met by customers and sales staff went from 2% to zero; since the version upgrades of September 2026, add to cart takes 0.3 s instead of 3 s; average response time of the product API brought down from 2.7 s in March 2024 to under 300 ms since 2025; an application from 2013 stuck on Rails 3.2 now runs on Rails 8.1 without a rewrite; the Next.js storefront, decoupled from the Spree Commerce backend, peaks above 500,000 requests a day. The client's online sales grew by 46% between 2019 and 2025.
+- Babasport (Paris marketplace for booking sports and leisure activities, 2020 to 2026): the migration from Heroku to an OVH server in 2025 cut the hosting cost by 72%; the migration from Mangopay to Stripe in 2025 cut payment fees by about 10%; more than 14,000 automated payouts to partners from May 2023 to the end of the engagement.
+- Kelvin (Station F startup generating energy renovation plans, three engagements since 2024): a WhatsApp bot built in 2024, a new channel that brought Kelvin new clients, with about fifty active chats a day at the end of the engagement; then a partner API and the financing of renovation work.
+- Direct Market (Strasbourg startup with no technical profile in-house, 2018 to 2021): a marketplace connecting local producers with hypermarkets, with its fee engine and invoicing on behalf of producers; 300 producers, 2,000 listed products and 10,000 orders in May 2021. The startup raised €1.7M on the strength of the software delivered.
+
+All case studies: [Case studies](https://khawa.tech/en/case-studies)
+
+## Team and contact
+
+- [The team](https://khawa.tech/en/team): François Koessler, web developer since 2012, INSA Lyon engineer; Antoine Henry.
+- [Contact](https://khawa.tech/en/contact): book a free first call.
