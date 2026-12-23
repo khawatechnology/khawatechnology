@@ -69,6 +69,10 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--paper);
   color: var(--night);
@@ -76,6 +80,14 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   overflow-wrap: break-word;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+main:has(> .hero:only-child) {
+  display: grid;
 }
 
 img {
@@ -1425,6 +1437,11 @@ p {
   .ridge,
   .refl {
     display: none;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
   }
 
   .header {
