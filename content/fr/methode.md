@@ -27,7 +27,7 @@ Avec nous, vous échangez directement avec la personne qui développe, du besoin
 
 Si vous avez une équipe, nous nous intégrons à votre organisation et à vos outils et nous prenons en charge des fonctionnalités de la spec à la mise en production. Vous suivez l'avancement dans vos tickets. Chez Kelvin nous avons travaillé au sein de l'équipe technique, avec sa méthode Shape Up.
 
-Si vous partez de zéro, ou si vous cherchez un responsable technique pour votre projet web existant, nous clarifions le besoin avec vous puis nous partons sur la solution la plus adaptée. Pour Direct Market nous avons travaillé à la place d'une équipe technique qui n'existait pas encore, et chez OR DU MONDE nous sommes responsables techniques de la plateforme e-commerce depuis 2019.
+Si vous partez de zéro, ou si vous cherchez un responsable technique pour votre projet web existant, nous clarifions le besoin avec vous puis nous partons sur la solution la plus adaptée. Pour Direct Market nous avons travaillé à la place d'une équipe technique qui n'existait pas encore en interne, et chez OR DU MONDE nous sommes responsables techniques de la plateforme e-commerce depuis 2019.
 
 [L'étude de cas Kelvin](/realisations/kelvin) · [L'étude de cas Direct Market](/realisations/direct-market) · [L'étude de cas OR DU MONDE](/realisations/or-du-monde)
 

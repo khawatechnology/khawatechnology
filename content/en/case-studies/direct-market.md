@@ -9,7 +9,7 @@ h1: Direct Market raised €1.7M on the strength of the marketplace we delivered
 schema: [Article]
 secteur: marketplace between local producers and hypermarkets
 periode: from October 2018 to December 2021
-role: building the platform in place of a technical team that did not exist yet
+role: building the platform in place of an in-house technical team that did not exist yet
 ---
 
 # Direct Market raised €1.7M on the strength of the marketplace we delivered
@@ -45,7 +45,7 @@ It was thinking of starting from the open source software Open Food Network. Our
 
 ## What we did
 
-We delivered the first version ready to use, then we grew the platform until December 2021, in place of a technical team that did not exist yet.
+We delivered the first version ready to use, then we grew the platform until December 2021, in place of an in-house technical team that did not exist yet.
 
 ### A catalog for each hypermarket
 

@@ -90,7 +90,7 @@ Vous avez une application ancienne que plus personne n'ose toucher, ou une appli
 
 ### Le développement
 
-Une nouvelle fonctionnalité, une marketplace, une API pour vos partenaires ou la première version de votre produit : nous les prenons en charge de la spec à la mise en production. Chez Kelvin nous l'avons fait au sein de l'équipe technique, et pour Direct Market à la place d'une équipe qui n'existait pas encore.
+Une nouvelle fonctionnalité, une marketplace, une API pour vos partenaires ou la première version de votre produit : nous les prenons en charge de la spec à la mise en production. Chez Kelvin nous l'avons fait au sein de l'équipe technique, et pour Direct Market à la place d'une équipe qui n'existait pas encore en interne.
 
 [Développement e-commerce](/e-commerce) · [Développement SaaS](/saas)
 

@@ -27,7 +27,7 @@ With us, you talk directly to the person who writes the code, from requirements 
 
 If you have a team, we fit into your organization and your tools and take features from spec to production. You follow progress in your tickets. At Kelvin we worked within the technical team, with its Shape Up method.
 
-If you're starting from scratch, or looking for a technical lead for your existing web project, we clarify the need with you, then go for the best-suited solution. For Direct Market we worked in place of a technical team that did not exist yet, and at OR DU MONDE we have been the technical leads of the e-commerce platform since 2019.
+If you're starting from scratch, or looking for a technical lead for your existing web project, we clarify the need with you, then go for the best-suited solution. For Direct Market we worked in place of an in-house technical team that did not exist yet, and at OR DU MONDE we have been the technical leads of the e-commerce platform since 2019.
 
 [The Kelvin case study](/en/case-studies/kelvin) · [The Direct Market case study](/en/case-studies/direct-market) · [The OR DU MONDE case study](/en/case-studies/or-du-monde)
 

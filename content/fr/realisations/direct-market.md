@@ -9,7 +9,7 @@ h1: Direct Market a levé 1,7 M€ sur la base de la marketplace que nous lui av
 schema: [Article]
 secteur: marketplace entre producteurs locaux et hypermarchés
 periode: d'octobre 2018 à décembre 2021
-role: développement de la plateforme à la place d'une équipe technique qui n'existait pas encore
+role: développement de la plateforme à la place d'une équipe technique qui n'existait pas encore en interne
 ---
 
 # Direct Market a levé 1,7 M€ sur la base de la marketplace que nous lui avons livrée
@@ -45,7 +45,7 @@ Elle pensait partir du logiciel libre Open Food Network. Nous avons estimé que 
 
 ## Ce que nous avons fait
 
-Nous avons livré la première version clé en main puis nous avons fait évoluer la plateforme jusqu'en décembre 2021, à la place d'une équipe technique qui n'existait pas encore.
+Nous avons livré la première version clé en main puis nous avons fait évoluer la plateforme jusqu'en décembre 2021, à la place d'une équipe technique qui n'existait pas encore en interne.
 
 ### Un catalogue par hypermarché
 

@@ -90,7 +90,7 @@ You have an old application nobody dares to touch any more, or a more recent one
 
 ### Development
 
-A new feature, a marketplace, an API for your partners or the first version of your product: we take them from spec to production. At Kelvin we did it within the technical team, and for Direct Market in place of a team that did not exist yet.
+A new feature, a marketplace, an API for your partners or the first version of your product: we take them from spec to production. At Kelvin we did it within the technical team, and for Direct Market in place of an in-house team that did not exist yet.
 
 [E-commerce development](/en/e-commerce) · [SaaS development](/en/saas)
 
