@@ -111,71 +111,6 @@ blockquote {
   left: 0.5rem;
 }
 
-/* .bar, mark.ph, aside.note, .stub and .rv are preview chrome: they must not reach the production build. */
-
-.bar {
-  background: var(--ink);
-  color: #fff;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  line-height: 1.4;
-}
-
-.bar__in {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 1.1rem;
-  padding-block: 0.45rem;
-}
-
-.bar code {
-  font: inherit;
-  color: var(--teal-soft);
-}
-
-.bar__ph {
-  padding: 0.05rem 0.45rem;
-  background: var(--flag);
-  color: var(--ink);
-  border-radius: 3px;
-}
-
-.bar__ph[data-count="0"] {
-  background: var(--teal-soft);
-}
-
-.bar__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 1.1rem;
-  margin-left: auto;
-}
-
-.bar a {
-  color: #fff;
-}
-
-.bar button {
-  padding: 0.15rem 0.55rem;
-  background: transparent;
-  color: #fff;
-  border: 1px solid #fff;
-  border-radius: 3px;
-  font: inherit;
-  cursor: pointer;
-}
-
-.bar button[aria-pressed="true"] {
-  background: #fff;
-  color: var(--ink);
-}
-
-.bar :focus-visible {
-  outline-color: var(--teal);
-}
-
 .header {
   position: sticky;
   top: 0;
@@ -1051,91 +986,34 @@ blockquote {
   }
 }
 
-mark.ph {
-  padding: 0.05em 0.3em;
-  background: var(--flag);
-  color: var(--ink);
-  outline: 1px dashed #8a6d00;
-  border-radius: 2px;
-  font-weight: 400;
-}
-
-aside.note {
-  max-width: 60rem;
-  margin-top: 1rem;
-  padding: 0.6rem 0.8rem;
-  background: var(--paper-warm);
-  color: var(--muted);
-  border: 1px dashed var(--muted);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
-
-.show-notes aside.note[hidden] {
-  display: block;
-}
-
-.stub {
+.form {
   max-width: var(--measure);
   margin-top: 1.5rem;
-  padding: 2.25rem 1rem;
-  background: var(--paper-warm);
-  color: var(--muted);
-  border: 1px dashed var(--muted);
-  border-radius: var(--radius);
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  text-align: center;
 }
 
-.rv main {
-  padding-block: 2.5rem 4rem;
+.form__field {
+  margin: 0 0 1.1rem;
 }
 
-.rv h1 {
-  font-size: 2rem;
-}
-
-.rv h2 {
-  margin-top: 2.5rem;
-  font-size: 1.4rem;
-}
-
-.rv main > p {
-  max-width: var(--measure);
-  margin-top: 1rem;
-}
-
-.rv__table {
-  width: 100%;
-  margin-top: 1.25rem;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.rv__table th,
-.rv__table td {
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-
-.rv__table th {
-  background: var(--teal-wash);
-}
-
-.rv__table p {
-  margin-top: 0.35rem;
-}
-
-.rv__slug,
-.rv__title {
+.form label {
+  display: block;
+  margin-bottom: 0.3rem;
   font-weight: 700;
 }
 
-.rv__table small {
-  color: var(--muted);
-  font-weight: 400;
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.form .btn {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
 }

@@ -1,0 +1,4 @@
+[build]
+  publish = "public"
+  # Nothing to build. An explicit command replaces the one set in Netlify's interface.
+  command = "test -f public/index.html"

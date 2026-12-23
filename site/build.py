@@ -5,6 +5,7 @@ usage (from the repository root):
     python3 site/build.py --content DIR               build into site/dist/
     python3 site/build.py --content DIR --serve       build, serve on http://127.0.0.1:4105/, rebuild when a source changes
     python3 site/build.py --content DIR --serve 8000  same, on another port
+    python3 site/build.py --content DIR --final       write the site to publish into public/, or nothing if it is not ready
 
 KHAWA_CONTENT can replace --content.
 """
@@ -23,11 +24,17 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent
 REPO = SITE.parent
 DIST = SITE / "dist"
+PUBLIC = REPO / "public"
 STATIC = SITE / "static"
+PREVIEW = SITE / "preview"
+REDIRECTS = SITE / "_redirects"
 IMAGES = REPO / "images"
 FAVICON = REPO / "assets" / "icon" / "favicon-32x32.png"
 CONTENT = None
+FINAL = False
 ORIGIN = "https://khawa.tech"
+FORM_ACTION = "https://formspree.io/f/xyylnedv"
+BOOKING_URL = "https://calendly.com/francois-khawa/30min"
 NB = "\u00a0"
 
 PLACEHOLDER = re.compile(r"\[à (?:compléter|vérifier) : [^\]]*\]")
@@ -206,6 +213,10 @@ def components(blocks):
     return names
 
 
+def component(names):
+    return "" if FINAL else f' data-component="{names}"'
+
+
 def is_links(block):
     return block["t"] == "p" and LINKS_ONLY.fullmatch(block["text"]) is not None
 
@@ -305,7 +316,7 @@ def blocks_html(blocks, lang, style="text", tags=False, callout=False):
                 out.append(f'<dl class="facts">{rows}</dl>')
         elif kind == "h":
             out.append(f'<h{min(block["n"] + 1, 5)}>{inline(block["text"], lang)}</h{min(block["n"] + 1, 5)}>')
-        elif kind == "note":
+        elif kind == "note" and not FINAL:
             out.append(f'<aside class="note" hidden>{inline(block["text"], lang)}</aside>')
     flush()
     return "".join(out)
@@ -337,8 +348,29 @@ def card_html(card, lang, comps):
 
 
 COLS = {"door": 2, "case": 3, "use": 3, "offer": 2, "project": 2, "team": 2, "person": 2}
-STUB = ('<div class="stub">Aperçu : ici la prise de rendez-vous Calendly</div>',
-        '<div class="stub">Aperçu : ici le formulaire de contact, sur le service du site actuel</div>')
+BOOKING = {"fr": "Choisir un créneau sur Calendly", "en": "Pick a time slot on Calendly"}
+FORM = {
+    "fr": {"name": "Nom", "email": "E-mail", "phone": "Téléphone (facultatif)", "subject": "Sujet",
+           "message": "Message", "send": "Envoyer le message"},
+    "en": {"name": "Name", "email": "Email", "phone": "Phone (optional)", "subject": "Subject",
+           "message": "Message", "send": "Send message"},
+}
+
+
+def form_html(lang):
+    labels = FORM[lang]
+
+    def field(name, control):
+        return f'<p class="form__field"><label for="contact-{name}">{labels[name]}</label>{control}</p>'
+
+    return (
+        f'<form class="form" method="POST" action="{FORM_ACTION}">'
+        + field("name", '<input id="contact-name" name="name" type="text" autocomplete="name" required>')
+        + field("email", '<input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>')
+        + field("phone", '<input id="contact-phone" name="phone" type="tel" autocomplete="tel">')
+        + field("subject", '<input id="contact-subject" name="subject" type="text" required>')
+        + field("message", '<textarea id="contact-message" name="message" rows="6" required></textarea>')
+        + f'<button class="btn btn--primary" type="submit">{labels["send"]}</button></form>')
 
 
 def section_html(section, lang):
@@ -346,7 +378,7 @@ def section_html(section, lang):
     names = " + ".join(dict.fromkeys(comps)) or "prose-section"
     title = f'<h2>{heading(section["title"], lang)}</h2>'
     if "cta-banner" in comps:
-        return (f'<section class="section section--cta" data-component="{names}"><div class="wrap">{title}'
+        return (f'<section class="section section--cta"{component(names)}><div class="wrap">{title}'
                 f'{blocks_html(section["blocks"], lang, style="button")}</div></section>')
     intro, cards, trailing = split_cards(section["blocks"])
     texts = [k for k, b in enumerate(intro) if b["t"] == "p" and not is_links(b)]
@@ -357,7 +389,7 @@ def section_html(section, lang):
     else:
         body = blocks_html(intro, lang, tags="tag-list" in comps)
     if "contact-block" in comps:
-        body += STUB[0]
+        body += f'<p class="links"><a class="btn btn--primary" href="{BOOKING_URL}">{BOOKING[lang]}</a></p>'
     if cards and "faq-accordion" in comps:
         body += '<div class="faq">' + "".join(
             f'<details open><summary><h3>{inline(c["title"], lang)}</h3></summary>'
@@ -379,7 +411,7 @@ def section_html(section, lang):
             body += "".join(f'<div class="sub"><h3>{inline(c["title"], lang)}</h3>'
                             f'{blocks_html(c["blocks"], lang)}</div>' for c in cards)
     if "contact-block" in comps:
-        body += STUB[1]
+        body += form_html(lang)
     body += blocks_html(trailing, lang, callout="callout" in comps and bool(cards))
     if "team-grid" in comps and not cards:
         photos = "".join(f'<img src="{src}" alt="{html.escape(name)}" width="88" height="88" loading="lazy">'
@@ -390,7 +422,7 @@ def section_html(section, lang):
         cls += " section--callout"
     if "testimonial-list" in comps:
         cls += " section--tint"
-    return f'<section class="{cls}" data-component="{names}"><div class="wrap">{title}{body}</div></section>'
+    return f'<section class="{cls}"{component(names)}><div class="wrap">{title}{body}</div></section>'
 
 
 FACTS = re.compile(r"secteur, (.+?) ; période, (.+?) ; (?:notre )?rôle, (.+?)\. ")
@@ -422,7 +454,7 @@ def hero_html(page):
             parts.insert(1, '<dl class="hero__facts">' + "".join(
                 f"<div><dt>{k}</dt><dd>{inline(v[0].upper() + v[1:], lang)}</dd></div>" for k, v in rows) + "</dl>")
     cls = "hero hero--home" if page["slug"] in ("/", "/en/") else "hero"
-    return (f'<section class="{cls}" data-component="{" + ".join(dict.fromkeys(comps)) or "hero"}">'
+    return (f'<section class="{cls}"{component(" + ".join(dict.fromkeys(comps)) or "hero")}>'
             f'<div class="wrap"><div class="hero__in">{logo}{"".join(parts)}</div></div></section>{extra}')
 
 
@@ -481,13 +513,17 @@ def page_html(page, other, before, after):
            f'<span class="bar__ph" data-count="{count}">{count} repère{"s" if count != 1 else ""} à compléter</span>'
            f'<span class="bar__links"><a href="/relecture/">Toutes les pages</a>{step}'
            f'<button type="button" id="notes-toggle" aria-pressed="false">Consignes de design</button></span></div></div>')
+    robots = '<meta name="robots" content="noindex, nofollow">\n'
+    style = '<link rel="stylesheet" href="/assets/preview.css">\n'
+    script = '<script src="/assets/preview.js"></script>\n'
+    if FINAL:
+        bar = robots = style = script = ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>{html.escape(fm["title"], quote=False)}</title>
+{robots}<title>{html.escape(fm["title"], quote=False)}</title>
 <meta name="description" content="{html.escape(fm["description"])}">
 <link rel="canonical" href="{ORIGIN}{page["slug"]}">
 <link rel="alternate" hreflang="fr" href="{ORIGIN}{fm["slug_fr"]}">
@@ -495,7 +531,7 @@ def page_html(page, other, before, after):
 <link rel="alternate" hreflang="x-default" href="{ORIGIN}{fm["slug_fr"]}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/site.css">
-</head>
+{style}</head>
 <body>
 <a class="skip" href="#main">{ui["skip"]}</a>
 {bar}
@@ -506,7 +542,7 @@ def page_html(page, other, before, after):
 <p>{html.escape(ui["identity"], quote=False)}</p></div>
 <nav aria-label="Pied de page">{foot_links}</nav></div></footer>
 <script src="/assets/site.js"></script>
-</body>
+{script}</body>
 </html>
 """
 
@@ -534,7 +570,7 @@ def review_html(pairs):
     return f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Relecture · aperçu khawa.tech</title>
-<link rel="stylesheet" href="/assets/site.css"></head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/preview.css"></head>
 <body class="rv"><main class="wrap">
 <h1>Relecture du contenu</h1>
 <p>Cet aperçu est construit à partir des fichiers Markdown de <code>fr/</code> et <code>en/</code>. Chaque page indique
@@ -555,7 +591,7 @@ def norm(text):
 
 
 def visible(markup):
-    markup = re.sub(r'<aside class="note" hidden>.*?</aside>|<div class="stub">.*?</div>', " ", markup, flags=re.S)
+    markup = re.sub(r'<aside class="note" hidden>.*?</aside>', " ", markup, flags=re.S)
     markup = re.sub(r"</?(?:a|strong|code|mark|span)\b[^>]*>", "", markup)
     return norm(re.sub(r"<[^>]+>", " ", markup))
 
@@ -599,8 +635,37 @@ def check(page, markup, known):
     return [f"{page['src']} · {p}" for p in problems]
 
 
+def check_redirects(known):
+    for line in REDIRECTS.read_text().splitlines():
+        if not line.startswith("/"):
+            continue
+        source, target, _ = line.split()
+        if source in known:
+            yield f"{REDIRECTS.name} · redirection depuis une page du site : {source}"
+        if target not in known:
+            yield f"{REDIRECTS.name} · redirection sans page : {target}"
+
+
+def check_final(page):
+    for ph in page["placeholders"]:
+        yield f"{page['src']} · repère à compléter : {ph}"
+
+
+def sitemap(pairs):
+    urls = []
+    for fr, en in pairs:
+        links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{lang}" href="{ORIGIN}{page["slug"]}"/>'
+                        for lang, page in (("fr", fr), ("en", en), ("x-default", fr)))
+        urls += [f'  <url>\n    <loc>{ORIGIN}{page["slug"]}</loc>{links}\n  </url>\n' for page in (fr, en)]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(urls) + "</urlset>\n")
+
+
+ROBOTS = f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n"
+
+
 def out_path(slug):
-    return DIST / slug.strip("/") / "index.html"
+    return Path(slug.strip("/")) / "index.html"
 
 
 def build():
@@ -612,7 +677,7 @@ def build():
     menu = [u for _, items in UI["fr"]["groups"] for _, u in items] + [u for _, u in UI["fr"]["links"] + UI["fr"]["footer"]]
     rank = {slug: k for k, slug in enumerate(["/"] + menu)}
     pairs.sort(key=lambda pair: (rank.get(pair[0]["slug"], len(rank)), pair[0]["slug"]))
-    known = {p["slug"] for pair in pairs for p in pair} | {"/relecture/"}
+    known = {p["slug"] for pair in pairs for p in pair}
     rendered, problems = {}, []
     if len(pairs) != len(pages["fr"]) or len(pairs) != len(pages["en"]):
         problems.append(f"pages sans paire : {len(pages['fr'])} en français, {len(pages['en'])} en anglais")
@@ -623,31 +688,45 @@ def build():
             markup = page_html(page, other, before, after)
             rendered[out_path(page["slug"])] = markup
             problems += check(page, markup[markup.index("<main"):markup.index("</main>")], known)
-    rendered[DIST / "relecture" / "index.html"] = review_html(pairs)
-    if DIST.exists():
-        shutil.rmtree(DIST)
+            if FINAL:
+                problems += check_final(page)
+    if not FINAL:
+        rendered[out_path("/relecture/")] = review_html(pairs)
+    count = len(rendered)
+    rendered[Path("sitemap.xml")] = sitemap(pairs)
+    rendered[Path("robots.txt")] = ROBOTS
+    problems += check_redirects(known)
+    problems += [f"image absente de {IMAGES} : {rel}" for rel in sorted(missing_images)]
+    if FINAL and problems:
+        return 0, problems
+    out = PUBLIC if FINAL else DIST
+    if out.exists():
+        shutil.rmtree(out)
     for path, content in rendered.items():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content)
-    shutil.copytree(STATIC, DIST / "assets", dirs_exist_ok=True)
+        (out / path).parent.mkdir(parents=True, exist_ok=True)
+        (out / path).write_text(content)
+    for folder in [STATIC] if FINAL else [STATIC, PREVIEW]:
+        shutil.copytree(folder, out / "assets", dirs_exist_ok=True)
     for rel in sorted(used_images):
-        target = DIST / "assets" / "img" / rel
+        target = out / "assets" / "img" / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(IMAGES / rel, target)
-    shutil.copy(CONTENT / "llms.txt", DIST / "llms.txt")
+    shutil.copy(CONTENT / "llms.txt", out / "llms.txt")
+    shutil.copy(REDIRECTS, out / REDIRECTS.name)
     if FAVICON.exists():
-        shutil.copy(FAVICON, DIST / "favicon.png")
-    problems += [f"image absente de {IMAGES} : {rel}" for rel in sorted(missing_images)]
-    return len(rendered), problems
+        shutil.copy(FAVICON, out / "favicon.png")
+    return count, problems
 
 
 def sources_mtime():
-    files = [Path(__file__), CONTENT / "llms.txt", *STATIC.rglob("*"), *(CONTENT / "fr").rglob("*.md"), *(CONTENT / "en").rglob("*.md")]
+    files = [Path(__file__), REDIRECTS, CONTENT / "llms.txt", *STATIC.rglob("*"), *PREVIEW.rglob("*"),
+             *(CONTENT / "fr").rglob("*.md"), *(CONTENT / "en").rglob("*.md")]
     return max(f.stat().st_mtime for f in files)
 
 
 def report(count, problems):
-    print(f"{count} pages → {DIST}", flush=True)
+    refused = FINAL and problems
+    print(f"{PUBLIC} : rien n'a été écrit" if refused else f"{count} pages → {PUBLIC if FINAL else DIST}", flush=True)
     for problem in problems:
         print("  ! " + problem, flush=True)
     print(f"{len(problems)} écart(s) entre les fichiers et le rendu", flush=True)
@@ -694,7 +773,12 @@ if __name__ == "__main__":
                         help="folder that holds fr/, en/ and llms.txt (default: $KHAWA_CONTENT)")
     parser.add_argument("--serve", nargs="?", const=4105, type=int, metavar="PORT",
                         help="serve the build on 127.0.0.1 and rebuild when a source changes (default port: 4105)")
+    parser.add_argument("--final", action="store_true",
+                        help="write the site to publish into public/; writes nothing while a placeholder or a gap remains")
     args = parser.parse_args()
+    if args.final and args.serve:
+        parser.error("--final and --serve cannot be used together")
+    FINAL = args.final
     CONTENT = content_root(args.content)
     count, problems = build()
     report(count, problems)
