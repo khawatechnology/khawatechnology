@@ -23,9 +23,9 @@ Vous retrouvez une application que vous pouvez faire évoluer, sans avoir à la 
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 5 | Versions majeures de Rails franchies chez OR DU MONDE | Une application de 2013 bloquée sur Rails 3, reprise en 2019, qui tourne aujourd'hui sous Rails 8 sans avoir été réécrite | notre travail |
-| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | notre travail |
-| 0,3 s | Ajout au panier chez OR DU MONDE, au lieu de 3 s | Depuis les montées de version de septembre 2026 | notre travail |
+| 5 | Versions majeures de Rails franchies chez OR DU MONDE | Une application de 2013 bloquée sur Rails 3, reprise en 2019, qui tourne aujourd'hui sous Rails 8 sans avoir été réécrite | modernisation |
+| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | fiabilité |
+| 0,3 s | Ajout au panier chez OR DU MONDE, au lieu de 3 s | Depuis les montées de version de septembre 2026 | rapidité |
 
 > Composant : `stat-row`, trois cases.
 

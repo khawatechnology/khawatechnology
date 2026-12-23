@@ -24,8 +24,8 @@ Si votre activité s'arrête quand votre application s'arrête, vous avez besoin
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
 | 500 000 | Requêtes par jour dépassées en pointe | Sur la boutique en ligne d'OR DU MONDE, dont la plateforme est sous notre responsabilité depuis 2019 | volume |
-| - 72 % | Coût d'hébergement de Babasport | Après la migration de Heroku vers un serveur OVH, que nous avons menée en 2025 | notre travail |
-| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | notre travail |
+| - 72 % | Coût d'hébergement de Babasport | Après la migration de Heroku vers un serveur OVH, que nous avons menée en 2025 | coûts |
+| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | fiabilité |
 | 14 000 | Virements automatisés vers les prestataires de Babasport | Plus de 14 000, de mai 2023 à la fin de la mission | volume |
 
 [Toutes nos réalisations et leurs résultats](/realisations)

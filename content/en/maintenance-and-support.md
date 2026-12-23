@@ -24,8 +24,8 @@ If your business stops when your application stops, you need someone to call who
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
 | 500,000 | Requests a day exceeded at peak | On OR DU MONDE's online store, whose platform has been under our responsibility since 2019 | volume |
-| - 72% | Babasport's hosting cost | After the migration from Heroku to an OVH server, which we carried out in 2025 | notre travail |
-| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | notre travail |
+| - 72% | Babasport's hosting cost | After the migration from Heroku to an OVH server, which we carried out in 2025 | coûts |
+| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | fiabilité |
 | 14,000 | Automated payouts to Babasport's partners | More than 14,000, from May 2023 to the end of the engagement | volume |
 
 [All our case studies and their results](/en/case-studies)

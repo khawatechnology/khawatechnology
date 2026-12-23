@@ -23,8 +23,8 @@ En 2025 nous avons changé l'hébergement et le prestataire de paiement de Babas
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| - 72 % | Coût d'hébergement de Babasport | Après la migration de Heroku vers un serveur OVH, que nous avons menée en 2025, soit près de 8 000 € par an | notre travail |
-| - 10 % | Frais de paiement de Babasport, environ | Après la migration de Mangopay vers Stripe, que nous avons menée en 2025 | notre travail |
+| - 72 % | Coût d'hébergement de Babasport | Après la migration de Heroku vers un serveur OVH, que nous avons menée en 2025, soit près de 8 000 € par an | coûts |
+| - 10 % | Frais de paiement de Babasport, environ | Après la migration de Mangopay vers Stripe, que nous avons menée en 2025 | coûts |
 
 > Composant : `prose-section` pour l'introduction, puis `stat-row`, deux cases.
 
@@ -34,10 +34,10 @@ Nous sommes responsables techniques de la plateforme e-commerce d'OR DU MONDE, u
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | notre travail |
-| 0,3 s | Ajout au panier chez OR DU MONDE, au lieu de 3 s | Depuis les montées de version de septembre 2026 | notre travail |
-| < 300 ms | Temps de réponse moyen de l'API produit d'OR DU MONDE | Depuis 2025, au lieu de 2,7 s en mars 2024. Cette API alimente chaque page produit de la boutique et nous avons travaillé sur son cache et sur le précalcul des données | notre travail |
-| 96 à 99 | Scores Lighthouse sur ordinateur de la boutique d'OR DU MONDE | Sur 100, au lieu de 68 à 96 selon la page, entre octobre et décembre 2026. Nous avons travaillé sur le prérendu des pages et sur le chargement des médias | notre travail |
+| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | fiabilité |
+| 0,3 s | Ajout au panier chez OR DU MONDE, au lieu de 3 s | Depuis les montées de version de septembre 2026 | rapidité |
+| < 300 ms | Temps de réponse moyen de l'API produit d'OR DU MONDE | Depuis 2025, au lieu de 2,7 s en mars 2024. Cette API alimente chaque page produit de la boutique et nous avons travaillé sur son cache et sur le précalcul des données | rapidité |
+| 96 à 99 | Scores Lighthouse sur ordinateur de la boutique d'OR DU MONDE | Sur 100, au lieu de 68 à 96 selon la page, entre octobre et décembre 2026. Nous avons travaillé sur le prérendu des pages et sur le chargement des médias | rapidité |
 
 [Développement e-commerce](/e-commerce)
 
@@ -49,8 +49,8 @@ Le bot WhatsApp que nous avons développé pour Kelvin en 2024 a ouvert à cette
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 50 | Chats actifs par jour, environ, sur le bot WhatsApp de Kelvin | En fin de mission, en 2024. Ce nouveau canal que nous avons développé lui a fait signer de nouveaux clients | notre travail |
-| 24 % à 34 % | Part des réservations terminées de Babasport avec un avis | 24 % en 2022 et 34 % en 2024, après la deuxième relance par email que nous avons ajoutée en 2023 | notre travail |
+| 50 | Chats actifs par jour, environ, sur le bot WhatsApp de Kelvin | En fin de mission, en 2024. Ce nouveau canal que nous avons développé lui a fait signer de nouveaux clients | nouveau canal |
+| 24 % à 34 % | Part des réservations terminées de Babasport avec un avis | 24 % en 2022 et 34 % en 2024, après la deuxième relance par email que nous avons ajoutée en 2023 | avis clients |
 
 [Développement SaaS](/saas)
 
@@ -62,7 +62,7 @@ Une application qui fait tourner une entreprise doit rester à jour sans s'arrê
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 5 | Versions majeures franchies par la plateforme d'OR DU MONDE | De Rails 3.2 à Rails 8.1, sans réécriture, sur une application de 2013 que nous avons reprise en 2019 | notre travail |
+| 5 | Versions majeures franchies par la plateforme d'OR DU MONDE | De Rails 3.2 à Rails 8.1, sans réécriture, sur une application de 2013 que nous avons reprise en 2019 | modernisation |
 | 500 000 | Requêtes par jour dépassées en pointe | Sur la boutique en ligne d'OR DU MONDE, que nous avons conçue et développée et qui est en production depuis mars 2023 | volume |
 | 14 000 | Virements automatisés vers les prestataires de Babasport | Plus de 14 000, de mai 2023 à la fin de la mission, après l'automatisation que nous avons mise en place en 2023 | volume |
 | 45 000 | Commandes payées sur Babasport | Traitées par l'application pendant notre mission, de 2020 à 2026 | volume |

@@ -24,11 +24,11 @@ Khawa Technology is a web development company founded in 2016 by François Koess
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | notre travail |
-| 0.3 s | Add to cart at OR DU MONDE, instead of 3 s | Since the version upgrades of September 2026 | notre travail |
-| < 300 ms | Average response time of OR DU MONDE's product API | Since 2025, instead of 2.7 s in March 2024. This API feeds every product page of the store and we worked on its cache and on precomputing the data | notre travail |
-| 96 to 99 | Lighthouse scores on desktop for OR DU MONDE's store | Out of 100, instead of 68 to 96 depending on the page, between October and December 2026. We worked on page prerendering and on media loading | notre travail |
-| 5 | Major version upgrades on OR DU MONDE's platform | From Rails 3.2 to Rails 8.1, without a rewrite, on an application from 2013 that we took over in 2019 | notre travail |
+| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | fiabilité |
+| 0.3 s | Add to cart at OR DU MONDE, instead of 3 s | Since the version upgrades of September 2026 | rapidité |
+| < 300 ms | Average response time of OR DU MONDE's product API | Since 2025, instead of 2.7 s in March 2024. This API feeds every product page of the store and we worked on its cache and on precomputing the data | rapidité |
+| 96 to 99 | Lighthouse scores on desktop for OR DU MONDE's store | Out of 100, instead of 68 to 96 depending on the page, between October and December 2026. We worked on page prerendering and on media loading | rapidité |
+| 5 | Major version upgrades on OR DU MONDE's platform | From Rails 3.2 to Rails 8.1, without a rewrite, on an application from 2013 that we took over in 2019 | modernisation |
 | 500,000 | Requests a day exceeded at peak | On OR DU MONDE's online store, which we designed and built and which has been in production since March 2023 | volume |
 | + 46% | OR DU MONDE's online sales between 2019 and 2025 | Our client's growth, on the platform we are the technical leads of | croissance du client |
 

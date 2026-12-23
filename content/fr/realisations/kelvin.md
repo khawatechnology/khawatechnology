@@ -24,7 +24,7 @@ Khawa Technology est une société de développement web fondée en 2016 par Fra
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 50 | Chats actifs par jour, environ, sur le bot WhatsApp de Kelvin | En fin de mission, en 2024. Ce nouveau canal que nous avons développé lui a fait signer de nouveaux clients | notre travail |
+| 50 | Chats actifs par jour, environ, sur le bot WhatsApp de Kelvin | En fin de mission, en 2024. Ce nouveau canal que nous avons développé lui a fait signer de nouveaux clients | nouveau canal |
 
 Kelvin nous a ensuite confié deux autres missions, de novembre 2024 à janvier 2025 puis d'avril à juin 2026.
 

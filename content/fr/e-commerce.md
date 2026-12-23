@@ -23,10 +23,10 @@ Votre boutique pèse dans votre chiffre d'affaires et vous avez besoin qu'elle t
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | notre travail |
-| 0,3 s | Ajout au panier chez OR DU MONDE, au lieu de 3 s | Depuis les montées de version de septembre 2026 | notre travail |
-| - 72 % | Coût d'hébergement de Babasport | Après la migration de Heroku vers un serveur OVH, que nous avons menée en 2025 | notre travail |
-| - 10 % | Frais de paiement de Babasport, environ | Après la migration de Mangopay vers Stripe, que nous avons menée en 2025 | notre travail |
+| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | fiabilité |
+| 0,3 s | Ajout au panier chez OR DU MONDE, au lieu de 3 s | Depuis les montées de version de septembre 2026 | rapidité |
+| - 72 % | Coût d'hébergement de Babasport | Après la migration de Heroku vers un serveur OVH, que nous avons menée en 2025 | coûts |
+| - 10 % | Frais de paiement de Babasport, environ | Après la migration de Mangopay vers Stripe, que nous avons menée en 2025 | coûts |
 
 [Toutes nos réalisations et leurs résultats](/realisations)
 

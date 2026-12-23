@@ -23,9 +23,9 @@ You get back an application you can grow, without having to rewrite it. We can d
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 5 | Major Rails version upgrades at OR DU MONDE | An application from 2013 stuck on Rails 3, taken over in 2019, which now runs on Rails 8 without having been rewritten | notre travail |
-| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | notre travail |
-| 0.3 s | Add to cart at OR DU MONDE, instead of 3 s | Since the version upgrades of September 2026 | notre travail |
+| 5 | Major Rails version upgrades at OR DU MONDE | An application from 2013 stuck on Rails 3, taken over in 2019, which now runs on Rails 8 without having been rewritten | modernisation |
+| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | fiabilité |
+| 0.3 s | Add to cart at OR DU MONDE, instead of 3 s | Since the version upgrades of September 2026 | rapidité |
 
 > Composant : `stat-row`, trois cases.
 

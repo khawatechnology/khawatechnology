@@ -23,8 +23,8 @@ In 2025 we changed the hosting and the payment provider of Babasport, a Paris ma
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| - 72% | Babasport's hosting cost | After the migration from Heroku to an OVH server, which we carried out in 2025, about €8,000 a year | notre travail |
-| - 10% | Babasport's payment fees, approximately | After the migration from Mangopay to Stripe, which we carried out in 2025 | notre travail |
+| - 72% | Babasport's hosting cost | After the migration from Heroku to an OVH server, which we carried out in 2025, about €8,000 a year | coûts |
+| - 10% | Babasport's payment fees, approximately | After the migration from Mangopay to Stripe, which we carried out in 2025 | coûts |
 
 > Composant : `prose-section` pour l'introduction, puis `stat-row`, deux cases.
 
@@ -34,10 +34,10 @@ We have been the technical leads of the e-commerce platform of OR DU MONDE, a Pa
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | notre travail |
-| 0.3 s | Add to cart at OR DU MONDE, instead of 3 s | Since the version upgrades of September 2026 | notre travail |
-| < 300 ms | Average response time of OR DU MONDE's product API | Since 2025, instead of 2.7 s in March 2024. This API feeds every product page of the store and we worked on its cache and on precomputing the data | notre travail |
-| 96 to 99 | Lighthouse scores on desktop for OR DU MONDE's store | Out of 100, instead of 68 to 96 depending on the page, between October and December 2026. We worked on page prerendering and on media loading | notre travail |
+| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | fiabilité |
+| 0.3 s | Add to cart at OR DU MONDE, instead of 3 s | Since the version upgrades of September 2026 | rapidité |
+| < 300 ms | Average response time of OR DU MONDE's product API | Since 2025, instead of 2.7 s in March 2024. This API feeds every product page of the store and we worked on its cache and on precomputing the data | rapidité |
+| 96 to 99 | Lighthouse scores on desktop for OR DU MONDE's store | Out of 100, instead of 68 to 96 depending on the page, between October and December 2026. We worked on page prerendering and on media loading | rapidité |
 
 [E-commerce development](/en/e-commerce)
 
@@ -49,8 +49,8 @@ The WhatsApp bot we built for Kelvin in 2024 gave this Station F startup a chann
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 50 | Active chats a day, approximately, on Kelvin's WhatsApp bot | At the end of the engagement, in 2024. This new channel we built brought Kelvin new clients | notre travail |
-| 24% to 34% | Share of Babasport's completed bookings with a review | 24% in 2022 and 34% in 2024, after the second reminder email we added in 2023 | notre travail |
+| 50 | Active chats a day, approximately, on Kelvin's WhatsApp bot | At the end of the engagement, in 2024. This new channel we built brought Kelvin new clients | nouveau canal |
+| 24% to 34% | Share of Babasport's completed bookings with a review | 24% in 2022 and 34% in 2024, after the second reminder email we added in 2023 | avis clients |
 
 [SaaS development](/en/saas)
 
@@ -62,7 +62,7 @@ An application that runs a business has to stay up to date without stopping and 
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 5 | Major version upgrades on OR DU MONDE's platform | From Rails 3.2 to Rails 8.1, without a rewrite, on an application from 2013 that we took over in 2019 | notre travail |
+| 5 | Major version upgrades on OR DU MONDE's platform | From Rails 3.2 to Rails 8.1, without a rewrite, on an application from 2013 that we took over in 2019 | modernisation |
 | 500,000 | Requests a day exceeded at peak | On OR DU MONDE's online store, which we designed and built and which has been in production since March 2023 | volume |
 | 14,000 | Automated payouts to Babasport's partners | More than 14,000, from May 2023 to the end of the engagement, after the automation we put in place in 2023 | volume |
 | 45,000 | Paid orders on Babasport | Handled by the application during our engagement, from 2020 to 2026 | volume |

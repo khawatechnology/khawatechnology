@@ -23,10 +23,10 @@ Your store weighs in your revenue and you need it to hold the load on peak days,
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | notre travail |
-| 0.3 s | Add to cart at OR DU MONDE, instead of 3 s | Since the version upgrades of September 2026 | notre travail |
-| - 72% | Babasport's hosting cost | After the migration from Heroku to an OVH server, which we carried out in 2025 | notre travail |
-| - 10% | Babasport's payment fees, approximately | After the migration from Mangopay to Stripe, which we carried out in 2025 | notre travail |
+| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | fiabilité |
+| 0.3 s | Add to cart at OR DU MONDE, instead of 3 s | Since the version upgrades of September 2026 | rapidité |
+| - 72% | Babasport's hosting cost | After the migration from Heroku to an OVH server, which we carried out in 2025 | coûts |
+| - 10% | Babasport's payment fees, approximately | After the migration from Mangopay to Stripe, which we carried out in 2025 | coûts |
 
 [All our case studies and their results](/en/case-studies)
 

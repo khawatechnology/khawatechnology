@@ -24,11 +24,11 @@ Khawa Technology est une société de développement web fondée en 2016 par Fra
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | notre travail |
-| 0,3 s | Ajout au panier chez OR DU MONDE, au lieu de 3 s | Depuis les montées de version de septembre 2026 | notre travail |
-| < 300 ms | Temps de réponse moyen de l'API produit d'OR DU MONDE | Depuis 2025, au lieu de 2,7 s en mars 2024. Cette API alimente chaque page produit de la boutique et nous avons travaillé sur son cache et sur le précalcul des données | notre travail |
-| 96 à 99 | Scores Lighthouse sur ordinateur de la boutique d'OR DU MONDE | Sur 100, au lieu de 68 à 96 selon la page, entre octobre et décembre 2026. Nous avons travaillé sur le prérendu des pages et sur le chargement des médias | notre travail |
-| 5 | Versions majeures franchies par la plateforme d'OR DU MONDE | De Rails 3.2 à Rails 8.1, sans réécriture, sur une application de 2013 que nous avons reprise en 2019 | notre travail |
+| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | fiabilité |
+| 0,3 s | Ajout au panier chez OR DU MONDE, au lieu de 3 s | Depuis les montées de version de septembre 2026 | rapidité |
+| < 300 ms | Temps de réponse moyen de l'API produit d'OR DU MONDE | Depuis 2025, au lieu de 2,7 s en mars 2024. Cette API alimente chaque page produit de la boutique et nous avons travaillé sur son cache et sur le précalcul des données | rapidité |
+| 96 à 99 | Scores Lighthouse sur ordinateur de la boutique d'OR DU MONDE | Sur 100, au lieu de 68 à 96 selon la page, entre octobre et décembre 2026. Nous avons travaillé sur le prérendu des pages et sur le chargement des médias | rapidité |
+| 5 | Versions majeures franchies par la plateforme d'OR DU MONDE | De Rails 3.2 à Rails 8.1, sans réécriture, sur une application de 2013 que nous avons reprise en 2019 | modernisation |
 | 500 000 | Requêtes par jour dépassées en pointe | Sur la boutique en ligne d'OR DU MONDE, que nous avons conçue et développée et qui est en production depuis mars 2023 | volume |
 | + 46 % | Ventes en ligne d'OR DU MONDE entre 2019 et 2025 | La croissance de notre client, sur la plateforme dont nous sommes responsables techniques | croissance du client |
 

@@ -24,7 +24,7 @@ Khawa Technology is a web development company founded in 2016 by François Koess
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 50 | Active chats a day, approximately, on Kelvin's WhatsApp bot | At the end of the engagement, in 2024. This new channel we built brought Kelvin new clients | notre travail |
+| 50 | Active chats a day, approximately, on Kelvin's WhatsApp bot | At the end of the engagement, in 2024. This new channel we built brought Kelvin new clients | nouveau canal |
 
 Kelvin then entrusted us with two more engagements, from November 2024 to January 2025 and then from April to June 2026.
 

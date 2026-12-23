@@ -24,8 +24,8 @@ Khawa Technology est une société de développement web fondée en 2016 par Fra
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| - 72 % | Coût d'hébergement de Babasport | Après la migration de Heroku vers un serveur OVH, que nous avons menée en 2025, soit près de 8 000 € par an | notre travail |
-| - 10 % | Frais de paiement de Babasport, environ | Après la migration de Mangopay vers Stripe, que nous avons menée en 2025 | notre travail |
+| - 72 % | Coût d'hébergement de Babasport | Après la migration de Heroku vers un serveur OVH, que nous avons menée en 2025, soit près de 8 000 € par an | coûts |
+| - 10 % | Frais de paiement de Babasport, environ | Après la migration de Mangopay vers Stripe, que nous avons menée en 2025 | coûts |
 | 14 000 | Virements automatisés vers les prestataires de Babasport | Plus de 14 000, de mai 2023 à la fin de la mission | volume |
 | 45 000 | Commandes payées sur Babasport | Traitées par l'application pendant notre mission, de 2020 à 2026 | volume |
 

@@ -16,7 +16,7 @@ def stats(kind, lang):
 
 class Figures(unittest.TestCase):
     def test_each_kind_is_written_above_its_figure(self):
-        for kind, fr, en in (("notre travail", "Notre travail", "Our work"), ("volume", "Volume", "Volume"),
+        for kind, fr, en in (("coûts", "Réduction des coûts", "Lower costs"), ("volume", "Volume", "Volume"),
                              ("croissance du client", "Croissance du client", "Client's growth")):
             self.assertIn(f'<p class="stat__kind">{fr}</p><p class="stat__figure">', stats(kind, "fr"))
             self.assertIn(f'<p class="stat__kind">{en}</p><p class="stat__figure">', stats(kind, "en"))
@@ -34,7 +34,12 @@ class Figures(unittest.TestCase):
     def test_unknown_kind_is_never_shown_as_our_work(self):
         tile = stats("croissance client", "fr")
         self.assertNotIn("stat--work", tile)
-        self.assertNotIn("Notre travail", tile)
+        self.assertNotIn("stat__kind", tile)
+
+    def test_only_what_our_work_changed_looks_like_our_work(self):
+        for kind in build.KINDS:
+            ours = kind not in ("volume", "croissance du client")
+            self.assertEqual("stat--work" in stats(kind, "fr"), ours, kind)
 
 
 class Ecommerce(unittest.TestCase):

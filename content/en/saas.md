@@ -23,8 +23,8 @@ Whether you are starting from an idea with no technical co-founder or your appli
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 50 | Active chats a day, approximately, on Kelvin's WhatsApp bot | At the end of the engagement, in 2024. This new channel we built brought Kelvin new clients | notre travail |
-| - 10% | Babasport's payment fees, approximately | After the migration from Mangopay to Stripe, which we carried out in 2025 | notre travail |
+| 50 | Active chats a day, approximately, on Kelvin's WhatsApp bot | At the end of the engagement, in 2024. This new channel we built brought Kelvin new clients | nouveau canal |
+| - 10% | Babasport's payment fees, approximately | After the migration from Mangopay to Stripe, which we carried out in 2025 | coûts |
 | 14,000 | Automated payouts to Babasport's partners | More than 14,000, from May 2023 to the end of the engagement | volume |
 | €1.7M | Raised by Direct Market | On the strength of the software we delivered to this startup with no technical profile in-house | croissance du client |
 

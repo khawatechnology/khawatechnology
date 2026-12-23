@@ -23,11 +23,11 @@ You hand us the technical side of your web project and you can focus on your bus
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| - 72% | Babasport's hosting cost | After the migration from Heroku to an OVH server, which we carried out in 2025 | notre travail |
-| - 10% | Babasport's payment fees, approximately | After the migration from Mangopay to Stripe, which we carried out in 2025 | notre travail |
-| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | notre travail |
-| 0.3 s | Add to cart at OR DU MONDE, instead of 3 s | Since the version upgrades of September 2026 | notre travail |
-| 50 | Active chats a day, approximately, on Kelvin's WhatsApp bot | At the end of the engagement, in 2024. This new channel we built brought Kelvin new clients | notre travail |
+| - 72% | Babasport's hosting cost | After the migration from Heroku to an OVH server, which we carried out in 2025 | coûts |
+| - 10% | Babasport's payment fees, approximately | After the migration from Mangopay to Stripe, which we carried out in 2025 | coûts |
+| 2% to 0 | Add-to-cart errors at OR DU MONDE | The error rate customers and sales staff ran into, before and after our work on the cart | fiabilité |
+| 0.3 s | Add to cart at OR DU MONDE, instead of 3 s | Since the version upgrades of September 2026 | rapidité |
+| 50 | Active chats a day, approximately, on Kelvin's WhatsApp bot | At the end of the engagement, in 2024. This new channel we built brought Kelvin new clients | nouveau canal |
 | 500,000 | Requests a day exceeded at peak | On OR DU MONDE's online store | volume |
 | €1.7M | Raised by Direct Market | On the strength of the marketplace we delivered | croissance du client |
 | + 46% | OR DU MONDE's online sales between 2019 and 2025 | Our client's growth, on the platform we are the technical leads of | croissance du client |

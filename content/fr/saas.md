@@ -23,8 +23,8 @@ Que vous partiez d'une idée sans associé technique ou que votre application ai
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| 50 | Chats actifs par jour, environ, sur le bot WhatsApp de Kelvin | En fin de mission, en 2024. Ce nouveau canal que nous avons développé lui a fait signer de nouveaux clients | notre travail |
-| - 10 % | Frais de paiement de Babasport, environ | Après la migration de Mangopay vers Stripe, que nous avons menée en 2025 | notre travail |
+| 50 | Chats actifs par jour, environ, sur le bot WhatsApp de Kelvin | En fin de mission, en 2024. Ce nouveau canal que nous avons développé lui a fait signer de nouveaux clients | nouveau canal |
+| - 10 % | Frais de paiement de Babasport, environ | Après la migration de Mangopay vers Stripe, que nous avons menée en 2025 | coûts |
 | 14 000 | Virements automatisés vers les prestataires de Babasport | Plus de 14 000, de mai 2023 à la fin de la mission | volume |
 | 1,7 M€ | Levés par Direct Market | Sur la base du logiciel que nous avons livré à cette startup sans profil technique en interne | croissance du client |
 

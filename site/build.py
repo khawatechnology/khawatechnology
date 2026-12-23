@@ -94,9 +94,16 @@ LOGOS = {"OR DU MONDE": "clients/logo_ordumonde.png", "Kelvin": "clients/logo_ke
          "Fondation Hippocrène": "clients/logo_hippocrene.png",
          "Carrefour Grands Vins": "case_studies/Carrefour-logo.png"}
 TEAM = {"François Koessler": "profile-francois.jpg", "Antoine Henry": "profile-antoine.webp"}
-KINDS = {"notre travail": "work", "volume": "volume", "croissance du client": "client"}
-KIND_LABELS = {"notre travail": {"fr": "Notre travail", "en": "Our work"}, "volume": {"fr": "Volume", "en": "Volume"},
-               "croissance du client": {"fr": "Croissance du client", "en": "Client's growth"}}
+KINDS = {
+    "coûts": ("work", {"fr": "Réduction des coûts", "en": "Lower costs"}),
+    "fiabilité": ("work", {"fr": "Fiabilité", "en": "Reliability"}),
+    "rapidité": ("work", {"fr": "Rapidité", "en": "Speed"}),
+    "nouveau canal": ("work", {"fr": "Nouveau canal", "en": "New channel"}),
+    "avis clients": ("work", {"fr": "Avis clients", "en": "Customer reviews"}),
+    "modernisation": ("work", {"fr": "Modernisation", "en": "Modernization"}),
+    "volume": ("volume", {"fr": "Volume", "en": "Volume"}),
+    "croissance du client": ("client", {"fr": "Croissance du client", "en": "Client's growth"}),
+}
 GRID = {"door-grid", "door-card", "case-grid", "case-card", "use-case-grid", "offer-card-grid", "offer-card",
         "project-card", "team-grid", "person-card"}
 
@@ -270,9 +277,10 @@ def stats_html(table, lang):
     for row in table["rows"]:
         figure, caption, detail, kind = (row + ["", "", "", ""])[:4]
         figure = re.sub(r"^([-+]) ", lambda m: ("−" if m.group(1) == "-" else "+") + NB, figure).replace(" ", NB)
-        label = f'<p class="stat__kind">{KIND_LABELS[kind][lang]}</p>' if kind in KINDS else ""
+        look, labels = KINDS.get(kind, ("volume", None))
+        label = f'<p class="stat__kind">{labels[lang]}</p>' if labels else ""
         tiles.append(
-            f'<div class="stat stat--{KINDS.get(kind, "volume")}">{label}'
+            f'<div class="stat stat--{look}">{label}'
             f'<p class="stat__figure">{html.escape(figure, quote=False)}</p>'
             f'<p class="stat__caption">{inline(caption, lang)}</p>'
             f'<p class="stat__detail">{inline(detail, lang)}</p></div>')

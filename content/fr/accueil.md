@@ -23,11 +23,11 @@ Vous nous confiez la partie technique de votre projet web et vous pouvez vous co
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| - 72 % | Coût d'hébergement de Babasport | Après la migration de Heroku vers un serveur OVH, que nous avons menée en 2025 | notre travail |
-| - 10 % | Frais de paiement de Babasport, environ | Après la migration de Mangopay vers Stripe, que nous avons menée en 2025 | notre travail |
-| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | notre travail |
-| 0,3 s | Ajout au panier chez OR DU MONDE, au lieu de 3 s | Depuis les montées de version de septembre 2026 | notre travail |
-| 50 | Chats actifs par jour, environ, sur le bot WhatsApp de Kelvin | En fin de mission, en 2024. Ce nouveau canal que nous avons développé lui a fait signer de nouveaux clients | notre travail |
+| - 72 % | Coût d'hébergement de Babasport | Après la migration de Heroku vers un serveur OVH, que nous avons menée en 2025 | coûts |
+| - 10 % | Frais de paiement de Babasport, environ | Après la migration de Mangopay vers Stripe, que nous avons menée en 2025 | coûts |
+| 2 % à 0 | Erreurs à l'ajout au panier chez OR DU MONDE | Le taux d'erreurs que rencontraient les clients et les vendeurs, avant et après notre travail sur le panier | fiabilité |
+| 0,3 s | Ajout au panier chez OR DU MONDE, au lieu de 3 s | Depuis les montées de version de septembre 2026 | rapidité |
+| 50 | Chats actifs par jour, environ, sur le bot WhatsApp de Kelvin | En fin de mission, en 2024. Ce nouveau canal que nous avons développé lui a fait signer de nouveaux clients | nouveau canal |
 | 500 000 | Requêtes par jour dépassées en pointe | Sur la boutique en ligne d'OR DU MONDE | volume |
 | 1,7 M€ | Levés par Direct Market | Sur la base de la marketplace que nous lui avons livrée | croissance du client |
 | + 46 % | Ventes en ligne d'OR DU MONDE entre 2019 et 2025 | La croissance de notre client, sur la plateforme dont nous sommes responsables techniques | croissance du client |

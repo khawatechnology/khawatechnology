@@ -24,8 +24,8 @@ Khawa Technology is a web development company founded in 2016 by François Koess
 
 | Repère | Légende | Détail | Nature |
 |---|---|---|---|
-| - 72% | Babasport's hosting cost | After the migration from Heroku to an OVH server, which we carried out in 2025, about €8,000 a year | notre travail |
-| - 10% | Babasport's payment fees, approximately | After the migration from Mangopay to Stripe, which we carried out in 2025 | notre travail |
+| - 72% | Babasport's hosting cost | After the migration from Heroku to an OVH server, which we carried out in 2025, about €8,000 a year | coûts |
+| - 10% | Babasport's payment fees, approximately | After the migration from Mangopay to Stripe, which we carried out in 2025 | coûts |
 | 14,000 | Automated payouts to Babasport's partners | More than 14,000, from May 2023 to the end of the engagement | volume |
 | 45,000 | Paid orders on Babasport | Handled by the application during our engagement, from 2020 to 2026 | volume |
 
