@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
-"""The new khawa.tech, built from the Markdown pages of a content folder (fr/, en/, llms.txt).
+"""khawa.tech, built from the Markdown pages of content/.
 
 usage (from the repository root):
-    python3 site/build.py --content DIR               build into site/dist/
-    python3 site/build.py --content DIR --serve       build, serve on http://127.0.0.1:4105/, rebuild when a source changes
-    python3 site/build.py --content DIR --serve 8000  same, on another port
-    python3 site/build.py --content DIR --final       write the site to publish into public/, or nothing if it is not ready
-
-KHAWA_CONTENT can replace --content.
+    python3 site/build.py               build the review preview into site/dist/
+    python3 site/build.py --serve       same, serve it on http://127.0.0.1:4105/, rebuild when a source changes
+    python3 site/build.py --serve 8000  same, on another port
+    python3 site/build.py --final       write the site to publish into public/, or nothing if it is not ready (Netlify runs this)
 """
 import argparse
 import html
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -31,7 +28,7 @@ PREVIEW = SITE / "preview"
 REDIRECTS = SITE / "_redirects"
 IMAGES = REPO / "images"
 FAVICON = REPO / "assets" / "icon" / "favicon-32x32.png"
-CONTENT = None
+CONTENT = REPO / "content"
 FINAL = False
 ORIGIN = "https://khawa.tech"
 FORM_ACTION = "https://formspree.io/f/xyylnedv"
@@ -152,7 +149,7 @@ def tokenize(body):
             while i < len(lines) and lines[i].startswith(">"):
                 group.append(lines[i][1:].strip())
                 i += 1
-            notes = [g for g in group if g.startswith(("Composant", "Notes pour le design"))]
+            notes = [g for g in group if g.startswith("Composant")]
             quote = [g for g in group if g not in notes and g]
             if quote:
                 out.append({"t": "quote", "lines": quote})
@@ -210,7 +207,7 @@ def heading(text, lang):
 def components(blocks):
     names = []
     for block in blocks:
-        if block["t"] == "note" and block["text"].startswith("Composant"):
+        if block["t"] == "note":
             names += re.findall(r"`([a-z-]+)`", block["text"])
     return names
 
@@ -318,8 +315,6 @@ def blocks_html(blocks, lang, style="text", tags=False, callout=False):
                 out.append(f'<dl class="facts">{rows}</dl>')
         elif kind == "h":
             out.append(f'<h{min(block["n"] + 1, 5)}>{inline(block["text"], lang)}</h{min(block["n"] + 1, 5)}>')
-        elif kind == "note" and not FINAL:
-            out.append(f'<aside class="note" hidden>{inline(block["text"], lang)}</aside>')
     flush()
     return "".join(out)
 
@@ -427,7 +422,8 @@ def section_html(section, lang):
     return f'<section class="{cls}"{component(names)}><div class="wrap">{title}{body}</div></section>'
 
 
-FACTS = re.compile(r"secteur, (.+?) ; période, (.+?) ; (?:notre )?rôle, (.+?)\. ")
+FACTS = {"secteur": {"fr": "Secteur", "en": "Sector"}, "periode": {"fr": "Période", "en": "Period"},
+         "role": {"fr": "Notre rôle", "en": "Our role"}}
 
 
 def hero_html(page):
@@ -449,10 +445,8 @@ def hero_html(page):
         name = page["fm"]["title"].split(" · ")[0]
         src = image(LOGOS[name]) if name in LOGOS else None
         logo = f'<div class="hero__logo"><img src="{src}" alt="{html.escape(name)}"></div>' if src else ""
-        note = next((b["text"] for b in blocks if b["t"] == "note" and "secteur" in b["text"]), "")
-        facts = FACTS.search(note)
-        if facts and lang == "fr":
-            rows = zip(("Secteur", "Période", "Notre rôle"), facts.groups())
+        rows = [(label[lang], page["fm"][key]) for key, label in FACTS.items() if key in page["fm"]]
+        if rows:
             parts.insert(1, '<dl class="hero__facts">' + "".join(
                 f"<div><dt>{k}</dt><dd>{inline(v[0].upper() + v[1:], lang)}</dd></div>" for k, v in rows) + "</dl>")
     cls = "hero hero--home" if page["slug"] in ("/", "/en/") else "hero"
@@ -597,13 +591,11 @@ def page_html(page, other, before, after):
                    for p, rel, label in ((before, "prev", "← Page précédente"), (after, "next", "Page suivante →")) if p)
     bar = (f'<div class="bar"><div class="wrap bar__in"><span>Aperçu de relecture · <code>{page["src"]}</code></span>'
            f'<span class="bar__ph" data-count="{count}">{count} repère{"s" if count != 1 else ""} à compléter</span>'
-           f'<span class="bar__links"><a href="/relecture/">Toutes les pages</a>{step}'
-           f'<button type="button" id="notes-toggle" aria-pressed="false">Consignes de design</button></span></div></div>')
+           f'<span class="bar__links"><a href="/relecture/">Toutes les pages</a>{step}</span></div></div>')
     robots = '<meta name="robots" content="noindex, nofollow">\n'
     style = '<link rel="stylesheet" href="/assets/preview.css">\n'
-    script = '<script src="/assets/preview.js"></script>\n'
     if FINAL:
-        bar = robots = style = script = ""
+        bar = robots = style = ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -630,7 +622,7 @@ def page_html(page, other, before, after):
 <p>{html.escape(ui["identity"], quote=False)}</p></div>
 <nav aria-label="Pied de page">{foot_links}</nav></div></footer>
 <script src="/assets/site.js"></script>
-{script}</body>
+</body>
 </html>
 """
 
@@ -661,10 +653,9 @@ def review_html(pairs):
 <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/preview.css"></head>
 <body class="rv"><main class="wrap">
 <h1>Relecture du contenu</h1>
-<p>Cet aperçu est construit à partir des fichiers Markdown de <code>fr/</code> et <code>en/</code>. Chaque page indique
+<p>Cet aperçu est construit à partir des fichiers Markdown de <code>content/</code>. Chaque page indique
 en haut le fichier dont elle vient et le nombre de repères qui lui restent. Les textes surlignés sont les repères à
-compléter : ils ne doivent pas partir en ligne. Le bouton « Consignes de design » affiche les consignes laissées au
-design, qui ne font pas partie du texte du site.</p>
+compléter : ils ne doivent pas partir en ligne.</p>
 <h2>Pages, titres et descriptions</h2>
 <table class="rv__table"><thead><tr><th>Français</th><th>English</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
 <h2>Repères à compléter ({len(missing)})</h2>
@@ -679,7 +670,6 @@ def norm(text):
 
 
 def visible(markup):
-    markup = re.sub(r'<aside class="note" hidden>.*?</aside>', " ", markup, flags=re.S)
     markup = re.sub(r"</?(?:a|strong|code|mark|span)\b[^>]*>", "", markup)
     return norm(re.sub(r"<[^>]+>", " ", markup))
 
@@ -820,16 +810,6 @@ def report(count, problems):
     print(f"{len(problems)} écart(s) entre les fichiers et le rendu", flush=True)
 
 
-def content_root(given):
-    if not given:
-        sys.exit("Dossier de contenu manquant : passez --content DOSSIER ou définissez KHAWA_CONTENT.")
-    root = Path(given).expanduser().resolve()
-    missing = [name for name in ("fr", "en", "llms.txt") if not (root / name).exists()]
-    if missing:
-        sys.exit(f"{root} n'est pas un dossier de contenu : il manque {', '.join(missing)}.")
-    return root
-
-
 def serve(port):
     state = {"built": sources_mtime(), "lock": threading.Lock()}
 
@@ -840,7 +820,7 @@ def serve(port):
                 if latest > state["built"]:
                     state["built"] = latest
                     # A child process, so that an edit to this file is picked up too.
-                    subprocess.run([sys.executable, "-I", __file__, "--content", str(CONTENT)])
+                    subprocess.run([sys.executable, "-I", __file__])
             super().do_GET()
 
         def end_headers(self):
@@ -856,9 +836,7 @@ def serve(port):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Build the new khawa.tech from a content folder.")
-    parser.add_argument("--content", default=os.environ.get("KHAWA_CONTENT"), metavar="DIR",
-                        help="folder that holds fr/, en/ and llms.txt (default: $KHAWA_CONTENT)")
+    parser = argparse.ArgumentParser(description="Build khawa.tech from content/.")
     parser.add_argument("--serve", nargs="?", const=4105, type=int, metavar="PORT",
                         help="serve the build on 127.0.0.1 and rebuild when a source changes (default port: 4105)")
     parser.add_argument("--final", action="store_true",
@@ -867,7 +845,6 @@ if __name__ == "__main__":
     if args.final and args.serve:
         parser.error("--final and --serve cannot be used together")
     FINAL = args.final
-    CONTENT = content_root(args.content)
     count, problems = build()
     report(count, problems)
     if args.serve:

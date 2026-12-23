@@ -42,21 +42,6 @@
   color: #fff;
 }
 
-.bar button {
-  padding: 0.15rem 0.55rem;
-  background: transparent;
-  color: #fff;
-  border: 1px solid #fff;
-  border-radius: 3px;
-  font: inherit;
-  cursor: pointer;
-}
-
-.bar button[aria-pressed="true"] {
-  background: #fff;
-  color: var(--ink);
-}
-
 .bar :focus-visible {
   outline-color: var(--teal);
 }
@@ -68,22 +53,6 @@ mark.ph {
   outline: 1px dashed #8a6d00;
   border-radius: 2px;
   font-weight: 400;
-}
-
-aside.note {
-  max-width: 60rem;
-  margin-top: 1rem;
-  padding: 0.6rem 0.8rem;
-  background: var(--paper-warm);
-  color: var(--muted);
-  border: 1px dashed var(--muted);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
-
-.show-notes aside.note[hidden] {
-  display: block;
 }
 
 .rv main {
