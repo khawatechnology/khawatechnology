@@ -11,6 +11,7 @@ KHAWA_CONTENT can replace --content.
 """
 import argparse
 import html
+import json
 import os
 import re
 import shutil
@@ -34,6 +35,7 @@ CONTENT = None
 FINAL = False
 ORIGIN = "https://khawa.tech"
 FORM_ACTION = "https://formspree.io/f/xyylnedv"
+OG_IMAGE = "/assets/og.png"
 BOOKING_URL = "https://calendly.com/francois-khawa/30min"
 NB = "\u00a0"
 
@@ -481,20 +483,104 @@ def nav_html(page, other):
             f'</div></header>')
 
 
-def crumb_html(page):
+def trail(page):
     lang, slug, ui = page["lang"], page["slug"], UI[page["lang"]]
     home = "/" if lang == "fr" else "/en/"
     if slug == home:
-        return ""
+        return []
     labels = {u: l for _, items in ui["groups"] for l, u in items}
     labels.update({u: l for l, u in ui["links"] + ui["footer"]})
     here = labels.get(slug, page["fm"]["title"].split(" · ")[0])
-    trail = [f'<a href="{home}">{ui["home"]}</a>']
-    if slug.startswith(ui["cases"][1] + "/"):
-        trail.append(f'<a href="{ui["cases"][1]}">{ui["cases"][0]}</a>')
-    trail.append(f'<span aria-current="page">{html.escape(here, quote=False)}</span>')
+    cases = [ui["cases"]] if slug.startswith(ui["cases"][1] + "/") else []
+    return [(ui["home"], home), *cases, (here, slug)]
+
+
+def crumb_html(page):
+    steps = trail(page)
+    if not steps:
+        return ""
+    links = [f'<a href="{url}">{html.escape(label, quote=False)}</a>' for label, url in steps[:-1]]
+    links.append(f'<span aria-current="page">{html.escape(steps[-1][0], quote=False)}</span>')
     return ('<nav class="crumb" aria-label="Fil d\'Ariane"><div class="wrap">'
-            + ' <span aria-hidden="true">›</span> '.join(trail) + "</div></nav>")
+            + ' <span aria-hidden="true">›</span> '.join(links) + "</div></nav>")
+
+
+ORG_ID = ORIGIN + "/#organization"
+WEBSITE_ID = ORIGIN + "/#website"
+PAGE_TYPES = {"WebPage", "AboutPage", "ContactPage", "CollectionPage"}
+FOUNDERS = {name: f"{ORIGIN}/equipe#{name.split()[0].lower().replace('ç', 'c')}" for name in TEAM}
+
+
+def organization():
+    return {
+        "@type": ["Organization", "ProfessionalService"], "@id": ORG_ID, "name": "Khawa Technology", "url": ORIGIN + "/",
+        "logo": ORIGIN + image("logo/Khawa_logo_master_colorful_cropped_300x400.png"), "image": ORIGIN + OG_IMAGE,
+        "email": "contact@khawa.tech", "foundingDate": "2016-09-01", "vatID": "FR08822507166",
+        "address": {"@type": "PostalAddress", "streetAddress": "6 rue de l'école", "postalCode": "67460",
+                    "addressLocality": "Souffelweyersheim", "addressCountry": "FR"},
+        "areaServed": [{"@type": "Country", "name": "France"}, {"@type": "Place", "name": "Worldwide"}],
+        "founder": [{"@type": "Person", "@id": key, "name": name} for name, key in FOUNDERS.items()],
+        "sameAs": ["https://github.com/khawatechnology", "https://www.francenum.gouv.fr/activateurs/khawa-technology"],
+    }
+
+
+def questions(page):
+    for section in page["sections"]:
+        if "faq-accordion" in components(section["blocks"]):
+            for card in split_cards(section["blocks"])[1]:
+                answer = " ".join(plain(b["text"]) for b in card["blocks"] if b["t"] == "p" and not is_links(b))
+                yield {"@type": "Question", "name": plain(card["title"]),
+                       "acceptedAnswer": {"@type": "Answer", "text": answer}}
+
+
+def people(page):
+    for section in page["sections"]:
+        for card in split_cards(section["blocks"])[1]:
+            if card["title"] in TEAM:
+                role = card["blocks"][0]["text"].split(" · ")[0]
+                yield {"@type": "Person", "@id": FOUNDERS[card["title"]], "name": card["title"], "jobTitle": role,
+                       "image": ORIGIN + image(TEAM[card["title"]]), "worksFor": {"@id": ORG_ID}}
+
+
+def structured_data(page):
+    fm, lang, url = page["fm"], page["lang"], ORIGIN + page["slug"]
+    kinds = set(re.findall(r"\w+", fm["schema"]))
+    about = {"name": plain(fm["h1"]), "description": fm["description"], "url": url}
+    graph = [organization()]
+    web = {"@type": next(iter(kinds & PAGE_TYPES), "WebPage"), "@id": url + "#webpage", **about, "inLanguage": lang,
+           "isPartOf": {"@id": WEBSITE_ID}, "about": {"@id": ORG_ID}}
+    graph.append(web)
+    graph.append({"@type": "WebSite", "@id": WEBSITE_ID, "name": "Khawa Technology", "url": ORIGIN + "/",
+                  "inLanguage": ["fr", "en"], "publisher": {"@id": ORG_ID}})
+    if "Service" in kinds:
+        graph.append({"@type": "Service", "@id": url + "#service", **about, "provider": {"@id": ORG_ID}})
+    if "Article" in kinds:
+        graph.append({"@type": "Article", "@id": url + "#article", "headline": plain(fm["h1"]),
+                      "description": fm["description"], "image": ORIGIN + OG_IMAGE, "inLanguage": lang,
+                      "mainEntityOfPage": {"@id": web["@id"]}, "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}})
+    if "Person" in kinds:
+        graph += people(page)
+    if "FAQPage" in kinds:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "mainEntity": list(questions(page))})
+    if trail(page):
+        web["breadcrumb"] = {"@id": url + "#breadcrumb"}
+        graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": k, "name": label, "item": ORIGIN + slug}
+            for k, (label, slug) in enumerate(trail(page), 1)]})
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    return '<script type="application/ld+json">' + data.replace("<", "\\u003c") + "</script>"
+
+
+def social_html(page):
+    fm, lang = page["fm"], page["lang"]
+    locales = {"fr": "fr_FR", "en": "en_US"}
+    tags = [("og:type", "article" if "Article" in fm["schema"] else "website"), ("og:site_name", "Khawa Technology"),
+            ("og:title", fm["title"]), ("og:description", fm["description"]), ("og:url", ORIGIN + page["slug"]),
+            ("og:locale", locales[lang]), ("og:locale:alternate", locales["en" if lang == "fr" else "fr"]),
+            ("og:image", ORIGIN + OG_IMAGE), ("og:image:width", "1200"), ("og:image:height", "630"),
+            ("og:image:alt", "Khawa Technology")]
+    return "\n".join([f'<meta property="{name}" content="{html.escape(value)}">' for name, value in tags]
+                     + ['<meta name="twitter:card" content="summary_large_image">'])
 
 
 def main_html(page):
@@ -529,9 +615,11 @@ def page_html(page, other, before, after):
 <link rel="alternate" hreflang="fr" href="{ORIGIN}{fm["slug_fr"]}">
 <link rel="alternate" hreflang="en" href="{ORIGIN}{fm["slug_en"]}">
 <link rel="alternate" hreflang="x-default" href="{ORIGIN}{fm["slug_fr"]}">
+{social_html(page)}
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/site.css">
-{style}</head>
+{style}{structured_data(page)}
+</head>
 <body>
 <a class="skip" href="#main">{ui["skip"]}</a>
 {bar}
