@@ -110,3 +110,88 @@ mark.ph {
   color: var(--soft);
   font-weight: 400;
 }
+
+.cat {
+  padding-block: 0.6rem;
+  background: var(--night);
+  color: var(--mist);
+  border-bottom: 3px solid var(--teal);
+  font-size: 0.9rem;
+}
+
+.cat code {
+  margin-right: 0.4rem;
+  color: var(--paper);
+  font-size: 1rem;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1.25rem 0.75rem;
+  max-width: none !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.swatches li {
+  margin: 0 !important;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.swatches i {
+  display: block;
+  height: 4rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--line);
+}
+
+.swatches code {
+  margin-left: 0.5rem;
+}
+
+.swatches span {
+  display: block;
+  color: var(--soft);
+}
+
+.section .links:has(> .btn--small) {
+  align-items: center;
+}
+
+.scale {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.scale dt {
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+
+.scale dd {
+  margin: 0;
+}
+
+.scale h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+}
+
+.scale h3 {
+  font-size: 1.35rem;
+}
+
+.scale .lead {
+  font-size: 1.15rem;
+}
+
+div:has(> .logo-top) + p {
+  margin-top: 0.75rem;
+}
+
+.form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}

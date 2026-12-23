@@ -592,7 +592,7 @@ def main_html(page):
     return hero_html(page) + "".join(section_html(s, page["lang"], is_home(page)) for s in page["sections"])
 
 
-def page_html(page, other, before, after):
+def page_html(page, other, before, after, main=None):
     lang, fm, ui = page["lang"], page["fm"], UI[page["lang"]]
     foot_links = "".join(f'<a href="{u}">{html.escape(l, quote=False)}</a>' for l, u in ui["footer"])
     count = len(page["placeholders"])
@@ -600,7 +600,7 @@ def page_html(page, other, before, after):
                    for p, rel, label in ((before, "prev", "← Page précédente"), (after, "next", "Page suivante →")) if p)
     bar = (f'<div class="bar"><div class="wrap bar__in"><span>Aperçu de relecture · <code>{page["src"]}</code></span>'
            f'<span class="bar__ph" data-count="{count}">{count} repère{"s" if count != 1 else ""} à compléter</span>'
-           f'<span class="bar__links"><a href="/relecture/">Toutes les pages</a>{step}</span></div></div>')
+           f'<span class="bar__links"><a href="/relecture/">Toutes les pages</a><a href="/composants/">Composants</a>{step}</span></div></div>')
     robots = '<meta name="robots" content="noindex, nofollow">\n'
     style = '<link rel="stylesheet" href="/assets/preview.css">\n'
     if FINAL:
@@ -629,7 +629,7 @@ def page_html(page, other, before, after):
 {bar}
 {nav_html(page, other)}
 {crumb_html(page)}
-<main id="main">{main_html(page)}</main>
+<main id="main">{main or main_html(page)}</main>
 <footer class="footer"><div class="wrap footer__in"><p class="footer__id">{keep_together(html.escape(ui["identity"], quote=False))}</p>
 <nav aria-label="{ui["foot"]}">{foot_links}</nav></div></footer>
 <script src="/assets/site.js" onerror="document.documentElement.classList.remove('js')"></script>
@@ -667,12 +667,115 @@ def review_html(pairs):
 <p>Cet aperçu est construit à partir des fichiers Markdown de <code>content/</code>. Chaque page indique
 en haut le fichier dont elle vient et le nombre de repères qui lui restent. Les textes surlignés sont les repères à
 compléter : ils ne doivent pas partir en ligne.</p>
+<p><a href="/composants/">Les composants du site</a>, avec un exemple de chacun.</p>
 <h2>Pages, titres et descriptions</h2>
 <table class="rv__table"><thead><tr><th>Français</th><th>English</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
 <h2>Repères à compléter ({len(missing)})</h2>
 <table class="rv__table"><thead><tr><th>Repère</th><th>Pages</th></tr></thead><tbody>{todo}</tbody></table>
 </main></body></html>
 """
+
+
+CATALOGUE = (
+    (("hero",), "Ouverture, accueil", "accueil.md", None),
+    (("hero",), "Ouverture, page", "methode.md", None),
+    (("case-hero",), "Ouverture, étude de cas", "realisations/or-du-monde.md", None),
+    (("stat-row",), "Chiffres", "accueil.md", "Quelques résultats chez nos clients"),
+    (("door-grid", "door-card"), "Deux portes", "accueil.md", "Votre projet"),
+    (("case-grid", "case-card"), "Études de cas", "accueil.md", "Quelques réalisations"),
+    (("offer-card-grid", "offer-card"), "Prestations", "accueil.md", "Ce que nous prenons en charge"),
+    (("use-case-grid",), "Exemples", "accueil.md", "Vos règles métier, traduites en logiciel"),
+    (("process-steps",), "Étapes, courtes", "contact.md", "Ce qui se passe après l'appel"),
+    (("process-steps",), "Étapes, détaillées", "methode.md", "Les quatre étapes d'une prestation"),
+    (("testimonial-list",), "Témoignages, liste", "accueil.md", "Ce que nos clients en disent"),
+    (("testimonial",), "Témoignage, seul", "realisations/or-du-monde.md", "Ce que notre client en dit"),
+    (("team-grid",), "Équipe, compacte", "accueil.md", "L'équipe"),
+    (("team-grid", "person-card"), "Équipe, complète", "equipe.md", "Les deux fondateurs"),
+    (("company-facts",), "Fiche", "equipe.md", "La société"),
+    (("project-card", "status-badge"), "Projets", "labo.md", "Nos projets"),
+    (("tag-list",), "Technologies", "realisations/or-du-monde.md", "Technologies"),
+    (("callout",), "Encadré", "reprise-application.md", "Les applications que nous reprenons"),
+    (("prose-section",), "Texte", "equipe.md", "D'où vient le nom Khawa"),
+    (("legal-text",), "Texte légal", "mentions-legales.md", "Éditeur du site"),
+    (("contact-block",), "Contact", "contact.md", "Réserver votre appel"),
+    (("faq-accordion",), "Questions", "accueil.md", "Questions fréquentes"),
+    (("cta-banner",), "Appel final, accueil", "accueil.md", "Un premier appel gratuit"),
+    (("cta-banner",), "Appel final, page", "methode.md", "Un premier appel gratuit"),
+)
+NOT_BUILT = ("handoff-diagram", "media-figure", "audio-embed")
+COLOURS = (
+    ("night", "#0A2240", "textes, titres, ouverture de l'accueil, pied de page"),
+    ("deep", "#24548F", "liens, chiffres de notre travail, appel final"),
+    ("brand", "#336FB6", "contour du focus, filet des encadrés"),
+    ("teal", "#67C8D3", "filet des menus, jamais un texte"),
+    ("sun", "#E9C319", "bouton et sommet de l'accueil, rien d'autre"),
+    ("sun-deep", "#D6B00E", "bouton au survol"),
+    ("snow", "#F1F6FA", "sections alternées, ouverture des pages"),
+    ("line", "#BFD0E0", "contours, séparateurs"),
+    ("soft", "#4A5D73", "textes secondaires"),
+    ("mist", "#D5E1EE", "textes secondaires sur fond nuit, statuts"),
+)
+TYPE = (
+    ("h1", "", "Titre de page", "Jost 500"), ("h2", "", "Titre de section", "Jost 500"),
+    ("h3", "", "Titre de carte", "Jost 500"), ("p", "stat__figure", "− 72 %", "Jost 400, 600 pour notre travail"),
+    ("p", "lead", "Premier paragraphe d'une page", "Atkinson Hyperlegible Next 400"),
+    ("p", "", "Texte courant, 0123456789", "Atkinson Hyperlegible Next 400"),
+    ("p", "stat__detail", "Détail d'un chiffre", "Atkinson Hyperlegible Next 400"),
+)
+
+
+def sample(pages, names, src, title):
+    page = next((p for p in pages if p["src"] == f"fr/{src}"), None)
+    if page is None:
+        return None
+    if title is None:
+        return (page, None) if set(names) <= set(components(page["hero"])) else None
+    section = next((s for s in page["sections"] if s["title"] == title), None)
+    return (page, section) if section and set(names) <= set(components(section["blocks"])) else None
+
+
+def check_components(pages):
+    known = {name for names, *_ in CATALOGUE for name in names} | set(NOT_BUILT)
+    for page in pages:
+        used = components(page["hero"] + [b for s in page["sections"] for b in s["blocks"]])
+        for name in dict.fromkeys(used):
+            if name not in known:
+                yield f"{page['src']} · composant absent du catalogue : {name}"
+    for names, _, src, title in CATALOGUE:
+        if sample(pages, names, src, title) is None:
+            yield f"catalogue · exemple introuvable : {src} · {title or 'ouverture'}"
+
+
+def components_html(pages):
+    menu, entries, seen = [], [], {}
+    for names, label, src, title in CATALOGUE:
+        seen[names[0]] = seen.get(names[0], 0) + 1
+        anchor = names[0] if seen[names[0]] == 1 else f"{names[0]}-{seen[names[0]]}"
+        menu.append(f'<a href="#{anchor}">{label}</a>')
+        found = sample(pages, names, src, title)
+        if found is None:
+            markup = f'<section class="section"><div class="wrap"><p>Exemple introuvable : {title}</p></div></section>'
+        else:
+            page, section = found
+            markup = section_html(section, "fr", is_home(page)) if section else hero_html(page)
+        codes = " ".join(f"<code>{name}</code>" for name in names)
+        entries.append(f'<div class="cat" id="{anchor}"><div class="wrap">{codes} <span>{label} · {src}</span></div></div>{markup}')
+    samples = "".join(entries).replace(f'<form class="form" method="POST" action="{FORM_ACTION}">',
+                                       '<form class="form"><fieldset disabled>').replace("</form>", "</fieldset></form>")
+    colours = "".join(f'<li><i style="background:{value}"></i><b>{name}</b><code>{value}</code><span>{use}</span></li>'
+                      for name, value, use in COLOURS)
+    scale = "".join(f'<div><dt>{note}</dt><dd><{tag} class="{cls}">{text}</{tag}></dd></div>' for tag, cls, text, note in TYPE)
+    missing = "".join(f"<li><code>{name}</code></li>" for name in NOT_BUILT)
+    return (f'<section class="section"><div class="wrap"><h1>Composants</h1><p class="links">{" ".join(menu)}</p></div></section>'
+            f'<section class="section"><div class="wrap"><h2>Couleurs</h2><ul class="swatches">{colours}</ul></div></section>'
+            f'<section class="section"><div class="wrap"><h2>Typographie</h2><dl class="scale">{scale}</dl></div></section>'
+            f'<section class="section"><div class="wrap"><h2>Logo</h2><div>{brand_svg("logo")}</div>'
+            '<p><code>site/brand/logo.svg</code></p></div></section>'
+            '<section class="section"><div class="wrap"><h2>Boutons et liens</h2><p class="links">'
+            '<a class="btn btn--primary" href="/contact">Réserver un appel</a>'
+            '<a class="btn btn--primary btn--small" href="/contact">Réserver un appel</a>'
+            f'<a class="textlink" href="/methode">Notre méthode</a></p></div></section>{samples}'
+            f'<section class="section"><div class="wrap"><h2>Pas encore construits</h2><ul>{missing}</ul></div></section>')
 
 
 def norm(text):
@@ -786,9 +889,13 @@ def build():
                 problems += check_final(page)
     if not FINAL:
         rendered[out_path("/relecture/")] = review_html(pairs)
+        home, other = pairs[0]
+        shell = {**home, "slug": "/composants/", "src": "site/build.py", "fm": {**home["fm"], "title": "Composants"}}
+        rendered[out_path("/composants/")] = page_html(shell, other, None, None, components_html(pages["fr"]))
     count = len(rendered)
     rendered[Path("sitemap.xml")] = sitemap(pairs)
     rendered[Path("robots.txt")] = ROBOTS
+    problems += check_components(pages["fr"] + pages["en"])
     problems += check_redirects(known)
     problems += [f"image absente de {IMAGES} : {rel}" for rel in sorted(missing_images)]
     if FINAL and problems:

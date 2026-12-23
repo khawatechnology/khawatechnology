@@ -1,4 +1,7 @@
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import build
 
@@ -74,6 +77,74 @@ class Brand(unittest.TestCase):
     def test_large_halves_are_decorative(self):
         for name in ("summit", "reflection"):
             self.assertIn('aria-hidden="true"', build.brand_svg(name))
+
+
+class Catalogue(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = [build.load(p, "fr") for p in sorted((build.CONTENT / "fr").rglob("*.md"))]
+
+    def without(self, name):
+        return tuple(entry for entry in build.CATALOGUE if name not in entry[0])
+
+    def test_every_component_of_the_copy_is_in_the_catalogue(self):
+        self.assertEqual(list(build.check_components(self.pages)), [])
+
+    def test_a_component_missing_from_the_catalogue_is_a_problem(self):
+        with mock.patch.object(build, "CATALOGUE", self.without("tag-list")):
+            self.assertTrue(any("composant absent du catalogue : tag-list" in p for p in build.check_components(self.pages)))
+
+    def test_a_lost_sample_is_a_problem_and_does_not_crash(self):
+        with mock.patch.object(build, "CATALOGUE", ((("callout",), "Encadré", "accueil.md", "Titre disparu"),)):
+            self.assertTrue(any("exemple introuvable : accueil.md · Titre disparu" in p
+                                for p in build.check_components(self.pages)))
+            build.components_html(self.pages)
+
+    def test_a_sample_without_its_component_is_a_problem(self):
+        with mock.patch.object(build, "CATALOGUE", ((("tag-list",), "Technologies", "accueil.md", "Votre projet"),)):
+            self.assertTrue(any("exemple introuvable : accueil.md · Votre projet" in p
+                                for p in build.check_components(self.pages)))
+
+    def test_the_page_shows_each_entry_and_what_is_not_built(self):
+        page = build.components_html(self.pages)
+        for names, label, src, _ in build.CATALOGUE:
+            self.assertIn(label, page)
+            self.assertIn(src, page)
+        for name in build.NOT_BUILT:
+            self.assertIn(name, page)
+
+    def test_every_link_of_the_menu_has_its_target(self):
+        page = build.components_html(self.pages)
+        targets = build.re.findall(r'<a href="#([a-z0-9-]+)"', page)
+        self.assertEqual(len(targets), len(build.CATALOGUE))
+        for target in targets:
+            self.assertEqual(page.count(f'id="{target}"'), 1, target)
+
+    def test_the_form_cannot_be_sent_from_the_page(self):
+        page = build.components_html(self.pages)
+        self.assertIn("<fieldset disabled>", page)
+        self.assertNotIn(build.FORM_ACTION, page)
+
+
+class Output(unittest.TestCase):
+    def build(self, final):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "out"
+            with mock.patch.multiple(build, FINAL=final, DIST=out, PUBLIC=out):
+                _, problems = build.build()
+            return problems, (out / "composants/index.html").exists(), (out / "sitemap.xml").read_text()
+
+    def test_components_page_is_in_the_preview_only(self):
+        for final in (False, True):
+            problems, exists, sitemap = self.build(final)
+            self.assertEqual((problems, exists), ([], not final))
+            self.assertNotIn("composants", sitemap)
+
+    def test_final_writes_nothing_when_a_component_is_unknown(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.multiple(
+                build, FINAL=True, PUBLIC=Path(folder) / "out", CATALOGUE=build.CATALOGUE[:-2]):
+            self.assertEqual(build.build()[0], 0)
+            self.assertFalse((Path(folder) / "out").exists())
 
 
 if __name__ == "__main__":
