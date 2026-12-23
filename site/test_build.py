@@ -237,6 +237,28 @@ class Output(unittest.TestCase):
         self.assertIn("fr/saas.md · repère à compléter : [à compléter : un chiffre]", self.build(True))
         self.assertFalse(self.out.exists())
 
+    def test_error_pages_are_the_files_netlify_serves_for_an_unknown_address(self):
+        self.assertEqual(self.build(True), [])
+        for path, home in (("404.html", "/en/"), ("en/404.html", "/")):
+            page = (self.out / path).read_text()
+            self.assertIn('<meta name="robots" content="noindex', page)
+            self.assertIn(f'<a class="lang" href="{home}"', page)
+            for tag in ('rel="canonical"', 'rel="alternate"', "og:url", "application/ld+json", 'class="crumb"'):
+                self.assertNotIn(tag, page)
+        self.assertNotIn("404", (self.out / "sitemap.xml").read_text())
+        self.assertNotIn("noindex", (self.out / "index.html").read_text())
+        self.assertIn('rel="canonical"', (self.out / "index.html").read_text())
+
+    def test_error_pages_open_from_the_review_list(self):
+        self.assertEqual(self.build(False), [])
+        self.assertIn('href="/en/404"', (self.out / "relecture/index.html").read_text())
+        self.assertTrue((self.out / "en/404/index.html").exists())
+
+    def test_a_redirect_to_a_missing_file_is_a_problem(self):
+        rules = self.content / "_redirects"
+        rules.write_text("/en/*  /en/404.html  404\n/old  /nowhere.html  301\n")
+        self.assertEqual(self.build(True, REDIRECTS=rules), ["_redirects · redirection sans page : /nowhere.html"])
+
 
 if __name__ == "__main__":
     unittest.main()

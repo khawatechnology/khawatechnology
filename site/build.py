@@ -127,6 +127,10 @@ def is_home(page):
     return page["slug"] in ("/", "/en/")
 
 
+def is_error(page):
+    return page["slug"] in ("/404", "/en/404")
+
+
 def typo_fr(text):
     text = re.sub(r" ([:;?!%»])", NB + r"\1", text)
     text = text.replace("« ", "«" + NB)
@@ -498,7 +502,8 @@ def nav_html(page, other):
         f'<details class="menu"><summary>{html.escape(name, quote=False)}</summary><div class="menu__panel">'
         + "".join(link(l, u) for l, u in items) + "</div></details>" for name, items in ui["groups"])
     links = "".join(link(l, u) for l, u in ui["links"])
-    switch = (f'<a class="lang" href="{other["slug"]}" hreflang="{ui["other"][1]}" lang="{ui["other"][1]}">'
+    there = ("/en/" if lang == "fr" else "/") if is_error(page) else other["slug"]
+    switch = (f'<a class="lang" href="{there}" hreflang="{ui["other"][1]}" lang="{ui["other"][1]}">'
               f'{ui["other"][0]}</a>')
     return (f'<header class="header"><div class="wrap header__in"><a class="brand" href="{home}">{brand_svg("logo")}</a>'
             f'<button class="burger" type="button" aria-expanded="false" aria-controls="nav">{ui["menu"]}</button>'
@@ -510,7 +515,7 @@ def nav_html(page, other):
 def trail(page):
     lang, slug, ui = page["lang"], page["slug"], UI[page["lang"]]
     home = "/" if lang == "fr" else "/en/"
-    if slug == home:
+    if slug == home or is_error(page):
         return []
     labels = {u: l for _, items in ui["groups"] for l, u in items}
     labels.update({u: l for l, u in ui["links"] + ui["footer"]})
@@ -622,8 +627,20 @@ def page_html(page, other, before, after, main=None):
            f'<span class="bar__links"><a href="/relecture/">Toutes les pages</a><a href="/composants/">Composants</a>{step}</span></div></div>')
     robots = '<meta name="robots" content="noindex, nofollow">\n'
     style = '<link rel="stylesheet" href="/assets/preview.css">\n'
+    error = is_error(page)
     if FINAL:
-        bar = robots = style = ""
+        bar = style = ""
+    if FINAL and not error:
+        robots = ""
+    address = data = ""
+    if not error:
+        address = f"""<link rel="canonical" href="{ORIGIN}{page["slug"]}">
+<link rel="alternate" hreflang="fr" href="{ORIGIN}{fm["slug_fr"]}">
+<link rel="alternate" hreflang="en" href="{ORIGIN}{fm["slug_en"]}">
+<link rel="alternate" hreflang="x-default" href="{ORIGIN}{fm["slug_fr"]}">
+{social_html(page)}
+"""
+        data = structured_data(page)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -631,17 +648,12 @@ def page_html(page, other, before, after, main=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {robots}<title>{html.escape(fm["title"], quote=False)}</title>
 <meta name="description" content="{html.escape(fm["description"])}">
-<link rel="canonical" href="{ORIGIN}{page["slug"]}">
-<link rel="alternate" hreflang="fr" href="{ORIGIN}{fm["slug_fr"]}">
-<link rel="alternate" hreflang="en" href="{ORIGIN}{fm["slug_en"]}">
-<link rel="alternate" hreflang="x-default" href="{ORIGIN}{fm["slug_fr"]}">
-{social_html(page)}
-<link rel="icon" href="/favicon.png">
+{address}<link rel="icon" href="/favicon.png">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-{style}{structured_data(page)}
+{style}{data}
 </head>
 <body>
 <a class="skip" href="#main">{ui["skip"]}</a>
@@ -860,7 +872,7 @@ def check_redirects(known):
         source, target, _ = line.split()
         if source in known:
             yield f"{REDIRECTS.name} · redirection depuis une page du site : {source}"
-        if target not in known:
+        if target not in known and not (target.endswith("/404.html") and target[:-5] in known):
             yield f"{REDIRECTS.name} · redirection sans page : {target}"
 
 
@@ -883,6 +895,9 @@ ROBOTS = f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n"
 
 
 def out_path(slug):
+    # Netlify serves 404.html for an address it does not know; the preview keeps a folder so that /404 opens there.
+    if FINAL and slug.endswith("/404"):
+        return Path(slug.strip("/") + ".html")
     return Path(slug.strip("/")) / "index.html"
 
 
@@ -914,7 +929,7 @@ def build():
         shell = {**home, "slug": "/composants/", "src": "site/build.py", "fm": {**home["fm"], "title": "Composants"}}
         rendered[out_path("/composants/")] = page_html(shell, other, None, None, components_html(pages["fr"]))
     count = len(rendered)
-    rendered[Path("sitemap.xml")] = sitemap(pairs)
+    rendered[Path("sitemap.xml")] = sitemap([pair for pair in pairs if not is_error(pair[0])])
     rendered[Path("robots.txt")] = ROBOTS
     problems += check_components(pages["fr"] + pages["en"])
     problems += check_redirects(known)

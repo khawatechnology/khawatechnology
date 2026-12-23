@@ -39,3 +39,6 @@ https://khawatechnology.netlify.com/* https://khawa.tech/:splat 301!
 /case-studies/09-ordumonde                  /en/case-studies/or-du-monde            301
 /case-studies/10-babasport                  /en/case-studies/babasport              301
 /case-studies/11-kelvin-energy-renovation   /en/case-studies/kelvin                 301
+
+# Unknown addresses under /en/ get the English error page; the French one, /404.html, is the default.
+/en/*  /en/404.html  404
