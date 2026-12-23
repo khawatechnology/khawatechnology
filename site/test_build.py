@@ -42,6 +42,35 @@ class Figures(unittest.TestCase):
             self.assertEqual("stat--work" in stats(kind, "fr"), ours, kind)
 
 
+class Steps(unittest.TestCase):
+    def test_each_step_draws_as_many_mountains_as_its_number(self):
+        summit, right, middle, foot, left = range(5)
+        for step, drawn in ((1, {middle, foot}), (2, {left, right}), (3, {left, middle, foot, right}), (4, set(range(5)))):
+            strokes = re.findall(r'<path class="(on|off)"', build.step_mark(step))
+            self.assertEqual(strokes, ["on" if k in drawn else "off" for k in range(5)] * 2)
+
+    def test_the_number_stands_between_the_mountain_and_its_reflection(self):
+        mark = build.step_mark(4)
+        parts = [mark.index(path) for half in ("summit", "reflection") for path in re.findall(r' d="([^"]+)"', build.brand_svg(half))]
+        self.assertEqual(parts, sorted(parts))
+        self.assertIn(">4</text>", mark)
+
+    def test_each_step_has_its_number_inside_the_mountain(self):
+        page = build.load(build.CONTENT / "fr" / "accueil.md", "fr")
+        section = next(s for s in page["sections"] if s["title"] == "Comment nous travaillons")
+        markup = build.section_html(section, "fr", True)
+        self.assertIn('<ol class="steps" role="list">', markup)
+        self.assertEqual(re.findall(r'<svg class="steps__mark"[^>]*aria-hidden="true">.*?<text[^>]*>(\d)</text></svg>', markup),
+                         ["1", "2", "3", "4"])
+
+
+class Columns(unittest.TestCase):
+    def test_four_use_cases_make_two_rows_of_two(self):
+        page = build.load(build.CONTENT / "fr" / "automatisation-ia.md", "fr")
+        section = next(s for s in page["sections"] if "use-case-grid" in build.components(s["blocks"]))
+        self.assertIn('<div class="cards cards--2 cards--use">', build.section_html(section, "fr", False))
+
+
 class Ecommerce(unittest.TestCase):
     def test_never_breaks(self):
         nb = '<span class="nb">e-commerce</span>'

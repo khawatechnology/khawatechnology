@@ -364,7 +364,9 @@ def card_html(card, lang, comps):
             f'{blocks_html(blocks, lang)}</article>')
 
 
-COLS = {"door": 2, "case": 3, "use": 3, "offer": 2, "project": 2, "team": 2, "person": 2}
+# The mountains drawn at each step, by stroke of summit.svg and reflection.svg: summit, right, middle, foot of the middle, left.
+STEP_STROKES = {1: (0, 0, 1, 1, 0), 2: (0, 1, 0, 0, 1), 3: (0, 1, 1, 1, 1), 4: (1, 1, 1, 1, 1)}
+COLS = {"door": 2, "case": 3, "use": 3, "offer": 1, "project": 2, "team": 2, "person": 2}
 BOOKING = {"fr": "Choisir un créneau sur Calendly", "en": "Pick a time slot on Calendly"}
 FORM = {
     "fr": {"name": "Nom", "email": "E-mail", "phone": "Téléphone (facultatif)", "subject": "Sujet",
@@ -388,6 +390,15 @@ def form_html(lang):
         + field("subject", '<input id="contact-subject" name="subject" type="text" required>')
         + field("message", '<textarea id="contact-message" name="message" rows="6" required></textarea>')
         + f'<button class="btn btn--primary" type="submit">{labels["send"]}</button></form>')
+
+
+def step_mark(step):
+    def half(name):
+        paths = re.findall(r' d="([^"]+)"', brand_svg(name))
+        return "".join(f'<path class="{"on" if on else "off"}" d="{d}"/>' for on, d in zip(STEP_STROKES[min(step, 4)], paths))
+
+    return (f'<svg class="steps__mark" viewBox="0 0 196.3 274.5" aria-hidden="true">{half("summit")}'
+            f'<g transform="translate(0 24)">{half("reflection")}</g><text x="98.3" y="165">{step}</text></svg>')
 
 
 def section_html(section, lang, home=False):
@@ -414,15 +425,15 @@ def section_html(section, lang, home=False):
             f'<div class="faq__answer">{blocks_html(c["blocks"], lang)}</div></details>' for c in cards) + "</div>"
     elif cards and all(re.match(r"\d+\. ", c["title"]) for c in cards):
         items = "".join(
-            f'<li><span class="steps__n" aria-hidden="true"><span>{k}</span></span><div>'
+            f'<li>{step_mark(k)}<div>'
             f'<h3>{inline(re.sub(r"^[0-9]+[.] ", "", c["title"]), lang)}</h3>{blocks_html(c["blocks"], lang)}</div></li>'
             for k, c in enumerate(cards, 1))
         long = any(sum(b["t"] == "p" for b in c["blocks"]) > 1 for c in cards)
-        body += f'<ol class="steps{" steps--long" if long else ""}">{items}</ol>'
+        body += f'<ol class="steps{" steps--long" if long else ""}" role="list">{items}</ol>'
     elif cards:
         kind = next((c.split("-")[0] for c in comps if c in GRID), None)
         if kind:
-            cols = 3 if kind == "offer" and len(cards) == 3 else min(COLS[kind], len(cards))
+            cols = min(COLS[kind], 2 if len(cards) == 4 else len(cards))
             body += (f'<div class="cards cards--{cols} cards--{kind}">'
                      + "".join(card_html(c, lang, comps) for c in cards) + "</div>")
         else:
