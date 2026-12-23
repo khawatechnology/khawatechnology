@@ -742,6 +742,18 @@ p {
   transform: translateY(-0.1em) rotate(45deg);
 }
 
+@media (pointer: coarse) {
+  .links {
+    row-gap: 1rem;
+  }
+
+  /* 44px to tap; the margins give the padding back, so the layout keeps its place. */
+  .textlink {
+    margin-block: -0.5rem;
+    padding-block: 0.5rem;
+  }
+}
+
 @media (min-width: 62rem) {
   .section {
     padding-block: 5rem;
